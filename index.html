@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roger Cabaylo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div id="navbar-root"></div>
+    <main id="page-sections"></main>
+    <div id="footer-root"></div>
+
+    <script type="module">
+      const sectionFiles = [
+        { target: '#navbar-root', file: 'sections/navbar.html' },
+        { target: '#page-sections', file: 'sections/hero.html' },
+        { target: '#page-sections', file: 'sections/about.html' },
+        { target: '#page-sections', file: 'sections/skills.html' },
+        { target: '#page-sections', file: 'sections/projects.html' },
+        { target: '#page-sections', file: 'sections/contact.html' },
+        { target: '#footer-root', file: 'sections/footer.html' }
+      ];
+
+      async function loadSection({ target, file }) {
+        const targetEl = document.querySelector(target);
+        if (!targetEl) return;
+
+        try {
+          const response = await fetch(file);
+          if (!response.ok) throw new Error('Unable to load section');
+          const html = await response.text();
+          targetEl.insertAdjacentHTML('beforeend', html);
+        } catch (error) {
+          console.warn('Failed to load section', file, error);
+        }
+      }
+
+      await Promise.all(sectionFiles.map(loadSection));
+      document.documentElement.dataset.sectionsLoaded = 'true';
+      document.dispatchEvent(new CustomEvent('portfolio:sections-loaded'));
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFloat {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes letterJump {
+  0% { transform: translateY(0); }
+  14% { transform: translateY(-3px); }
+  28% { transform: translateY(0); }
+  42% { transform: translateY(-2px); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes availPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 920" role="img" aria-labelledby="title desc">
+  <title id="title">Hero placeholder illustration</title>
+  <desc id="desc">A stylized placeholder card for the hero section layout preview.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#201F27"/>
+      <stop offset="100%" stop-color="#2E2C38"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEAD2B"/>
+      <stop offset="100%" stop-color="#FFD56B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="920" rx="48" fill="url(#bg)"/>
+
+  <circle cx="710" cy="170" r="110" fill="#EEAD2B" opacity="0.12"/>
+  <circle cx="200" cy="210" r="150" fill="#EEAD2B" opacity="0.08"/>
+  <circle cx="640" cy="720" r="170" fill="#EEAD2B" opacity="0.06"/>
+
+  <rect x="110" y="130" width="700" height="660" rx="36" fill="#F4F4F4" opacity="0.08" stroke="#EEAD2B" stroke-opacity="0.35" stroke-width="3"/>
+
+  <rect x="180" y="220" width="560" height="30" rx="15" fill="url(#accent)" opacity="0.9"/>
+  <rect x="180" y="275" width="440" height="18" rx="9" fill="#F4F4F4" opacity="0.8"/>
+  <rect x="180" y="310" width="350" height="18" rx="9" fill="#F4F4F4" opacity="0.55"/>
+
+  <rect x="180" y="390" width="250" height="250" rx="30" fill="#EEAD2B" opacity="0.18" stroke="#EEAD2B" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="305" cy="508" r="78" fill="#EEAD2B" opacity="0.65"/>
+  <path d="M280 510c18-34 31-51 58-64 19-9 42-8 58 3 10 7 17 16 22 27" fill="none" stroke="#201F27" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M290 540c20 18 40 27 67 27 18 0 39-5 55-15" fill="none" stroke="#201F27" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="490" y="390" width="250" height="38" rx="19" fill="#F4F4F4" opacity="0.8"/>
+  <rect x="490" y="450" width="210" height="38" rx="19" fill="#F4F4F4" opacity="0.6"/>
+  <rect x="490" y="510" width="230" height="38" rx="19" fill="#F4F4F4" opacity="0.45"/>
+  <rect x="490" y="590" width="160" height="160" rx="30" fill="#EEAD2B" opacity="0.16" stroke="#EEAD2B" stroke-opacity="0.38" stroke-width="2"/>
+  <path d="M540 646h60" stroke="#EEAD2B" stroke-width="14" stroke-linecap="round"/>
+  <path d="M540 680h96" stroke="#EEAD2B" stroke-width="14" stroke-linecap="round" opacity="0.7"/>
+
+  <text x="460" y="835" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700" fill="#F4F4F4" opacity="0.92">Placeholder Visual</text>
+</svg>

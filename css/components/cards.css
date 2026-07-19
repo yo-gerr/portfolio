@@ -1,0 +1,9 @@
+.about-card,
+.sc-card,
+.sc-cert-card,
+.sc-honors-card,
+.contact-form-card {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
