@@ -53,7 +53,7 @@
 .sc-filter.active {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-secondary);
+  color: var(--color-accent-contrast);
 }
 
 .sc-grid {

@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "target": "rogercabaylo",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

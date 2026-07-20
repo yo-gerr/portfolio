@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="plv-title">
+  <title id="plv-title">PLV faculty evaluation system dashboard</title>
+  <defs>
+    <linearGradient id="plvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#201F27"/>
+      <stop offset="100%" stop-color="#2E2C38"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#plvg)" rx="16"/>
+  <!-- Top bar -->
+  <rect x="60" y="50" width="480" height="40" rx="8" fill="#2E2C38" stroke="#EEAD2B" stroke-opacity="0.2" stroke-width="1.5"/>
+  <circle cx="85" cy="70" r="10" fill="#EEAD2B" opacity="0.4"/>
+  <text x="110" y="75" font-family="Poppins, sans-serif" font-size="13" fill="#F4F4F4" font-weight="600">Evaluation Dashboard</text>
+  <!-- Metric cards -->
+  <rect x="60" y="110" width="145" height="100" rx="10" fill="#2E2C38" stroke="#EEAD2B" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="95" y="148" text-anchor="middle" font-family="Poppins, sans-serif" font-size="26" fill="#EEAD2B" font-weight="700">99%</text>
+  <text x="95" y="193" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#F4F4F4" opacity="0.6">Uptime</text>
+  <rect x="227" y="110" width="145" height="100" rx="10" fill="#2E2C38" stroke="#EEAD2B" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="262" y="148" text-anchor="middle" font-family="Poppins, sans-serif" font-size="26" fill="#EEAD2B" font-weight="700">1K+</text>
+  <text x="262" y="193" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#F4F4F4" opacity="0.6">Users</text>
+  <rect x="395" y="110" width="145" height="100" rx="10" fill="#2E2C38" stroke="#EEAD2B" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="430" y="148" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" fill="#EEAD2B" font-weight="700">24/7</text>
+  <text x="430" y="193" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#F4F4F4" opacity="0.6">Support</text>
+  <!-- Activity chart -->
+  <rect x="60" y="230" width="480" height="120" rx="10" fill="#2E2C38" stroke="#EEAD2B" stroke-opacity="0.1" stroke-width="1"/>
+  <path d="M80 310 Q130 280 180 290 Q230 260 280 270 Q330 240 380 260 Q430 230 480 250 L520 240" stroke="#EEAD2B" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M80 320 Q130 300 180 305 Q230 285 280 290 Q330 270 380 285 Q430 265 480 275 L520 265" stroke="#EEAD2B" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/>
+  <text x="300" y="380" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" fill="#F4F4F4" opacity="0.6">PLV IT Office</text>
+</svg>

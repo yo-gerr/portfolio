@@ -327,7 +327,7 @@
   border-radius: 999px;
   border: none;
   background: var(--color-accent);
-  color: var(--color-secondary);
+  color: var(--color-accent-contrast);
   font-family: var(--font-primary);
   font-size: var(--font-size-base);
   font-weight: 700;

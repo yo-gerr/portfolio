@@ -1,9 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
 :root {
   --color-primary: #201F27;
-  --color-secondary: #EEAD2B;
   --color-accent: #EEAD2B;
+  --color-accent-contrast: #201F27;
   --color-text: #201F27;
   --color-text-light: #4A4A4A;
   --color-bg: #F4F4F4;
@@ -35,7 +33,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --color-primary: #EEAD2B;
-    --color-secondary: #201F27;
+    --color-accent-contrast: #F4F4F4;
     --color-text: #F4F4F4;
     --color-text-light: #C8C8C8;
     --color-bg: #201F27;

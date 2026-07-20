@@ -3,14 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Roger Cabaylo</title>
+    <title>Roger Cabaylo — IT &amp; Mobile Solutions Engineer | Portfolio</title>
+    <meta name="description" content="Portfolio of Roger Cabaylo — IT professional specializing in mobile development, system administration, and enterprise IT support. Android, Flutter, C#, and network infrastructure." />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:title" content="Roger Cabaylo — IT &amp; Mobile Solutions Engineer" />
+    <meta property="og:description" content="Building reliable software and IT solutions — from Android apps to enterprise system administration." />
+    <meta property="og:url" content="https://rogercabaylo.web.app" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://rogercabaylo.web.app/assets/images/hero-placeholder.svg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Roger Cabaylo — IT &amp; Mobile Solutions Engineer" />
+    <meta name="twitter:description" content="Building reliable software and IT solutions — from Android apps to enterprise system administration." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://rogercabaylo.web.app" />
     <link rel="stylesheet" href="css/main.css" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Roger Cabaylo",
+      "jobTitle": "IT & Mobile Solutions Engineer",
+      "url": "https://rogercabaylo.web.app",
+      "sameAs": [
+        "https://github.com/rogercabaylo",
+        "https://linkedin.com/in/rogercabaylo"
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="navbar-root"></div>
     <main id="page-sections"></main>
     <div id="footer-root"></div>
+
+    <noscript>
+      <div style="padding: 2rem; text-align: center; max-width: 600px; margin: 0 auto;">
+        <h1>Roger Cabaylo — IT &amp; Mobile Solutions Engineer</h1>
+        <p>This portfolio requires JavaScript for the best experience. In the meantime, find me on:</p>
+        <p>
+          <a href="https://github.com/rogercabaylo">GitHub</a> &middot;
+          <a href="https://linkedin.com/in/rogercabaylo">LinkedIn</a>
+        </p>
+      </div>
+    </noscript>
 
     <script type="module">
       const sectionFiles = [
@@ -37,7 +80,9 @@
         }
       }
 
-      await Promise.all(sectionFiles.map(loadSection));
+      for (const section of sectionFiles) {
+        await loadSection(section);
+      }
       document.documentElement.dataset.sectionsLoaded = 'true';
       document.dispatchEvent(new CustomEvent('portfolio:sections-loaded'));
     </script>

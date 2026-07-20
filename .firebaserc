@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "rogercabaylo"
+  },
+  "targets": {
+    "portfoliohub-89725": {
+      "hosting": {
+        "rogercabaylo": [
+          "rogercabaylo"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

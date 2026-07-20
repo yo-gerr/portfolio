@@ -71,6 +71,15 @@
   color: var(--color-text);
 }
 
+.hero-title-sub {
+  display: block;
+  font-size: 0.45em;
+  font-weight: 500;
+  color: var(--color-accent);
+  line-height: 1.2;
+  margin-top: 0.2em;
+}
+
 .hero-value {
   font-size: var(--font-size-lg);
   max-width: 62ch;

@@ -1,3 +1,21 @@
+const CONTACT_EMAIL = 'REDACTED';
+
+const FORM_MESSAGES = {
+  success: "Message sent! I'll get back to you within 24 hours.",
+  error: 'Something went wrong. Please try emailing me directly at ' + CONTACT_EMAIL + '.',
+  sending: 'Sending\u2026',
+  sent: 'Sent \u2713',
+  idle: 'Send Message'
+};
+
+const VALIDATION_MESSAGES = {
+  nameRequired: 'Please enter your name.',
+  emailRequired: 'Please enter your email address.',
+  emailInvalid: 'Please enter a valid email address.',
+  subjectRequired: 'Please enter a subject.',
+  messageRequired: 'Please enter a message (at least 10 characters).'
+};
+
 export function initializeContactSection() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealEls = document.querySelectorAll('.contact-info, .contact-form-wrap');
@@ -61,26 +79,26 @@ export function initializeContactSection() {
     clearError(messageEl);
 
     if (!nameEl.value.trim()) {
-      setError(nameEl, 'Please enter your name.');
+      setError(nameEl, VALIDATION_MESSAGES.nameRequired);
       valid = false;
     }
 
     const emailVal = emailEl.value.trim();
     if (!emailVal) {
-      setError(emailEl, 'Please enter your email address.');
+      setError(emailEl, VALIDATION_MESSAGES.emailRequired);
       valid = false;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-      setError(emailEl, 'Please enter a valid email address.');
+      setError(emailEl, VALIDATION_MESSAGES.emailInvalid);
       valid = false;
     }
 
     if (!subjectEl.value.trim()) {
-      setError(subjectEl, 'Please enter a subject.');
+      setError(subjectEl, VALIDATION_MESSAGES.subjectRequired);
       valid = false;
     }
 
     if (!messageEl.value.trim() || messageEl.value.trim().length < 10) {
-      setError(messageEl, 'Please enter a message (at least 10 characters).');
+      setError(messageEl, VALIDATION_MESSAGES.messageRequired);
       valid = false;
     }
 
@@ -103,7 +121,7 @@ export function initializeContactSection() {
     if (!submitBtn) return;
     submitBtn.disabled = loading;
     if (submitText) {
-      submitText.textContent = loading ? 'Sending…' : 'Send Message';
+      submitText.textContent = loading ? FORM_MESSAGES.sending : FORM_MESSAGES.idle;
     }
   }
 
@@ -117,14 +135,14 @@ export function initializeContactSection() {
 
     try {
       await new Promise((resolve) => setTimeout(resolve, 1400));
-      setStatus('Message sent! I\'ll get back to you within 24 hours.', 'success');
+      setStatus(FORM_MESSAGES.success, 'success');
       form.reset();
-      if (submitText) submitText.textContent = 'Sent ✓';
+      if (submitText) submitText.textContent = FORM_MESSAGES.sent;
       setTimeout(() => {
-        if (submitText) submitText.textContent = 'Send Message';
+        if (submitText) submitText.textContent = FORM_MESSAGES.idle;
       }, 3000);
     } catch {
-      setStatus('Something went wrong. Please try emailing me directly at REDACTED.', 'error');
+      setStatus(FORM_MESSAGES.error, 'error');
     } finally {
       setLoading(false);
     }

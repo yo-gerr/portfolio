@@ -1,33 +1,47 @@
 import { createElement, scrollToElement } from '../utils/helpers.js';
 
+const SCROLL_CONFIG = {
+  minDelay: 120,
+  maxDelay: 900,
+  delayMultiplier: 0.45,
+  settleInterval: 150,
+  settleExtraOffset: 600,
+  maxSettleTotal: 1200,
+  reducedFallbackDelay: 50,
+  noTargetFallbackDelay: 250
+};
+
+const ACTIVE_LETTER_DELAY = 3000;
+const NBSP = '\u00A0';
+
+const navIcons = {
+  '#hero': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  '#about': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+  '#projects': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+  '#skills-certifications': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>',
+  '#contact': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1-2-2h14a2 2 0 0 1 2 2z"/></svg>'
+};
+
+const shortLabels = {
+  Home: 'Home',
+  About: 'About',
+  Projects: 'Projects',
+  'Skills & Certifications': 'Skills',
+  Contact: 'Contact'
+};
+
+const navItems = [
+  { label: 'Home', href: '#hero' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills & Certifications', href: '#skills-certifications' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' }
+];
+
 export function initializeNavigation() {
   const navMenu = document.querySelector('.nav-menu');
   const bottomNavMenu = document.querySelector('.bottom-nav-menu');
   if (!navMenu && !bottomNavMenu) return;
-
-  const navIcons = {
-    '#hero': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
-    '#about': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
-    '#projects': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
-    '#skills-certifications': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>',
-    '#contact': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1-2-2h14a2 2 0 0 1 2 2z"/></svg>'
-  };
-
-  const shortLabels = {
-    Home: 'Home',
-    About: 'About',
-    Projects: 'Projects',
-    'Skills & Certifications': 'Skills',
-    Contact: 'Contact'
-  };
-
-  const navItems = [
-    { label: 'Home', href: '#hero' },
-    { label: 'About', href: '#about' },
-    { label: 'Skills & Certifications', href: '#skills-certifications' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Contact', href: '#contact' }
-  ];
 
   if (navMenu) {
     function createAnimatedLabel(label) {
@@ -43,7 +57,7 @@ export function initializeNavigation() {
         letter.className = 'nav-letter';
         letter.style.setProperty('--letter-index', index);
         letter.setAttribute('aria-hidden', 'true');
-        letter.textContent = character === ' ' ? '\u00A0' : character;
+        letter.textContent = character === ' ' ? NBSP : character;
         wrapper.appendChild(letter);
       });
 
@@ -94,7 +108,6 @@ export function initializeSmoothScroll() {
 export function initializeActiveNavigation() {
   const sections = document.querySelectorAll('section[id]');
   const navbar = document.querySelector('.navbar');
-  const ACTIVE_LETTER_DELAY = 3000;
   const activeLetterTimers = new WeakMap();
 
   function getAllNavLinks() {
@@ -177,7 +190,7 @@ export function initializeActiveNavigation() {
     if (!anchor) return;
 
     if (prefersReduced) {
-      setTimeout(updateActiveLink, 50);
+      setTimeout(updateActiveLink, SCROLL_CONFIG.reducedFallbackDelay);
       return;
     }
 
@@ -186,24 +199,23 @@ export function initializeActiveNavigation() {
     const navbarHeight = navbar && navbar.offsetHeight && getComputedStyle(navbar).display !== 'none' ? navbar.offsetHeight : 0;
 
     if (!target) {
-      setTimeout(updateActiveLink, 250);
+      setTimeout(updateActiveLink, SCROLL_CONFIG.noTargetFallbackDelay);
       return;
     }
 
     const targetRect = target.getBoundingClientRect();
     const targetY = window.scrollY + targetRect.top - navbarHeight;
     const distance = Math.abs(targetY - window.scrollY);
-    const delay = Math.max(120, Math.min(900, Math.round(distance * 0.45)));
+    const delay = Math.max(SCROLL_CONFIG.minDelay, Math.min(SCROLL_CONFIG.maxDelay, Math.round(distance * SCROLL_CONFIG.delayMultiplier)));
     setTimeout(updateActiveLink, delay);
 
     let elapsed = 0;
-    const settleInterval = 150;
-    const settleTotal = Math.min(1200, delay + 600);
+    const settleTotal = Math.min(SCROLL_CONFIG.maxSettleTotal, delay + SCROLL_CONFIG.settleExtraOffset);
     const id = setInterval(() => {
       updateActiveLink();
-      elapsed += settleInterval;
+      elapsed += SCROLL_CONFIG.settleInterval;
       if (elapsed >= settleTotal) clearInterval(id);
-    }, settleInterval);
+    }, SCROLL_CONFIG.settleInterval);
   });
 
   updateActiveLink();

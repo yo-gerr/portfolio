@@ -16,11 +16,11 @@
 
 .hero-button-primary {
   background: var(--color-accent);
-  color: var(--color-secondary);
+  color: var(--color-accent-contrast);
 }
 
 .hero-button-primary:hover {
-  color: var(--color-secondary);
+  color: var(--color-accent-contrast);
 }
 
 .hero-button-secondary {
