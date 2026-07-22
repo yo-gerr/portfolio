@@ -3,6 +3,7 @@ import { initializeHero } from './components/hero.js';
 import { initializeAboutAnimations } from './components/about.js';
 import { initializeSkillsSection } from './components/skills.js';
 import { initializeContactSection } from './components/contact.js';
+import { initializeProjectsSection } from './components/projects.js';
 import { initializeRevealObserver } from './animations/reveal.js';
 
 let initialized = false;
@@ -18,6 +19,7 @@ function initializePortfolio() {
   initializeAboutAnimations();
   initializeSkillsSection();
   initializeContactSection();
+  initializeProjectsSection();
   initializeRevealObserver();
 }
 

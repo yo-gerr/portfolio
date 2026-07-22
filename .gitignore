@@ -67,3 +67,8 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+
+# Assets — served separately from Firebase hosting, not in repo
+assets/
+resume.pdf
+favicon.svg

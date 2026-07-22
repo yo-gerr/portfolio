@@ -4,20 +4,153 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-accent);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ─── Split Layout (Intro + Visual) ─── */
+
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2xl);
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.about-split-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  justify-content: center;
+}
+
+.about-split-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
 }
 
 .about-intro {
   max-width: 72ch;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   line-height: 1.75;
   color: var(--color-text-light);
-  margin-bottom: var(--spacing-lg);
 }
+
+.about-intro-stats {
+  display: flex;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+.about-intro-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.about-intro-stat + .about-intro-stat {
+  padding-left: var(--spacing-xl);
+  border-left: 1px solid var(--color-border);
+}
+
+.about-intro-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.about-intro-stat-value .stat-unit {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.about-intro-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Quick Facts Rotator ─── */
+
+.about-facts-rotator {
+  position: relative;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.about-facts-track {
+  position: relative;
+  width: 100%;
+}
+
+.about-fact-slide {
+  display: block;
+  width: 100%;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.about-fact-slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+  animation: factFadeIn 0.5s ease-out;
+}
+
+.about-fact-slide strong {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.about-facts-rotator.is-paused .about-fact-slide.is-active {
+  animation-play-state: paused;
+}
+
+/* ─── Rotator Dots ─── */
+
+.about-facts-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.about-facts-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.about-facts-dot.is-active {
+  background: var(--color-accent);
+  transform: scale(1.3);
+}
+
+/* ─── Experience Cards ─── */
 
 .about-cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-xl);
 }
@@ -25,8 +158,10 @@
 .about-card {
   background: var(--color-bg-alt);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
   opacity: 0;
   transform: translateY(16px);
   transition: transform 0.2s var(--transition-ease), box-shadow 0.2s var(--transition-ease), opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -35,7 +170,27 @@
 .about-card:nth-child(1) { transition-delay: 0ms; }
 .about-card:nth-child(2) { transition-delay: 80ms; }
 .about-card:nth-child(3) { transition-delay: 160ms; }
-.about-card:nth-child(4) { transition-delay: 240ms; }
+
+.about-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.about-card--fdc .about-card-accent {
+  background: var(--color-accent);
+}
+
+.about-card--plv .about-card-accent {
+  background: #22c55e;
+}
+
+.about-card--vcroad .about-card-accent {
+  background: #3b82f6;
+}
 
 .about-card--visible {
   opacity: 1;
@@ -47,56 +202,185 @@
   box-shadow: 0 10px 24px rgba(34, 34, 34, 0.07);
 }
 
+.about-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.about-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.about-card-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
 .about-card-label {
   font-size: var(--font-size-sm);
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: var(--spacing-sm);
+  line-height: 1.3;
+}
+
+.about-card-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.02em;
+  margin-top: 1px;
+}
+
+.about-card--plv .about-card-chip {
+  color: #22c55e;
+}
+
+.about-card--vcroad .about-card-chip {
+  color: #3b82f6;
 }
 
 .about-card-body {
   font-size: var(--font-size-sm);
   line-height: 1.7;
   color: var(--color-text-light);
+  margin-bottom: var(--spacing-sm);
 }
 
-.about-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--spacing-md);
+/* ─── Certifications & Achievements ─── */
+
+.about-achievements {
   margin-bottom: var(--spacing-xl);
 }
 
-.stat-card {
+.about-achievements-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+  letter-spacing: 0.02em;
+}
+
+.about-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+/* ─── Individual Achievement Cards ─── */
+
+.achievement-card {
+  position: relative;
   background: var(--color-bg-alt);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: var(--spacing-lg) var(--spacing-md);
-  text-align: center;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 260px;
   transition: transform 0.2s var(--transition-ease), box-shadow 0.2s var(--transition-ease);
 }
 
-.stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(34, 34, 34, 0.08);
+.achievement-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-.stat-value {
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
+.achievement-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(34, 34, 34, 0.06);
+}
+
+.achievement-thumb {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.achievement-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.achievement-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: var(--spacing-md);
+  background: linear-gradient(to top, rgba(32, 31, 39, 0.92) 0%, rgba(32, 31, 39, 0.6) 55%, transparent 100%);
+}
+
+.achievement-name {
+  font-size: var(--font-size-sm);
   font-weight: 700;
-  color: var(--color-accent);
-  line-height: 1.1;
+  color: var(--color-text);
+  margin-bottom: 2px;
+  line-height: 1.3;
 }
 
-.stat-unit {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.stat-label {
-  font-size: 0.82rem;
+.achievement-desc {
+  font-size: 12px;
   color: var(--color-text-light);
-  margin-top: 0.35rem;
+  line-height: 1.4;
+  margin-bottom: var(--spacing-sm);
+}
+
+.achievement-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.achievement-tag[data-type="honor"] {
+  background: rgba(238, 173, 43, 0.15);
+  color: var(--color-accent);
+}
+
+.achievement-tag[data-type="certification"] {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.achievement-tag[data-type="scholar"] {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+.achievement-tag[data-type="award"] {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 1024px) {
+  .about-split {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .about-split-right {
+    max-width: 100%;
+  }
+
+  .about-achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -104,7 +388,37 @@
     grid-template-columns: 1fr;
   }
 
-  .about-stats {
-    grid-template-columns: repeat(2, 1fr);
+  .about-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-facts-rotator {
+    min-height: 64px;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-fact-slide {
+    opacity: 1;
+    transform: none;
+    position: relative;
+    animation: none;
+    display: none;
+  }
+
+  .about-fact-slide.is-active {
+    display: block;
+  }
+
+  .about-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .about-card--visible {
+    opacity: 1;
+    transform: none;
   }
 }

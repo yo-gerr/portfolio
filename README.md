@@ -1,6 +1,6 @@
 # Roger Cabaylo Portfolio
 
-A modern, modular one-page portfolio website built with plain HTML, CSS, and JavaScript. The site is designed to be easy to maintain, extend, and customize while keeping the content structured by section.
+A modern, modular one-page portfolio website built with plain HTML, CSS, and JavaScript. Sections are loaded dynamically via `fetch()` into a single shell, keeping the codebase organized without a build step.
 
 ## Overview
 
@@ -10,11 +10,7 @@ This portfolio showcases:
 - academic and certification highlights
 - a contact section for opportunities and collaborations
 
-The site is intended for recruiters, clients, and collaborators who want a quick overview of technical capabilities and professional experience.
-
 ## Website Structure
-
-The project uses a component-style structure for a static site:
 
 ```text
 .
@@ -34,10 +30,10 @@ The project uses a component-style structure for a static site:
 │   └── components/             # Reusable UI component styles
 ├── js/                         # JavaScript organized by feature
 │   ├── main.js                 # Bootstrap entry point
-│   ├── components/             # Navigation, hero, about, skills, contact behavior
+│   ├── components/             # Section-specific behavior (navbar, hero, about, skills, projects, contact)
 │   ├── animations/             # Reveal and motion helpers
 │   └── utils/                  # Shared helper functions
-├── assets/                     # Images, icons, and other static assets
+├── assets/                     # Images, icons, resume PDF, and other static assets
 ├── favicon.svg                 # Site favicon
 └── README.md                   # Project documentation
 ```
@@ -45,61 +41,81 @@ The project uses a component-style structure for a static site:
 ## Included Sections
 
 ### 1. Navigation
-- Desktop navigation with animated links
-- Bottom mobile-style navigation for smaller screens
-- Active section highlighting while scrolling
-- Smooth scrolling between sections
+- Desktop horizontal navbar (fixed top) with animated per-letter hover effects
+- Bottom mobile-style navigation with SVG icons and short labels
+- Active section detection via visible-pixel comparison (rAF-throttled)
+- Smooth scrolling via `element.scrollIntoView()`
 
 ### 2. Hero Section
-- Introduces the portfolio owner
-- Highlights professional identity and current focus
-- Includes primary calls to action for viewing work or contacting
+- Kicker row with "IT Professional" label and "Open for opportunities" badge (pulsing green dot)
+- Name title, subtitle, and typewriter-style role rotator cycling through 6 IT roles
+- Value proposition paragraph and 6 domain badges (Mobile, Software, Game Dev, Cybersecurity, Networking, IT Support)
+- CTA buttons: "View Projects" (scrolls to `#projects`) and "Download Resume" (local `resume.pdf`)
+- Highlights list: ISO 25010 Validated Capstone, Civil Service Professional, Dean's Lister x4
+- Background SVG visual with radial gradient accent
+- Staggered `slideFade` entrance via CSS `--reveal-order` custom property
 
 ### 3. About Section
-- Summarizes background and interests
-- Presents key professional experience in card-style blocks
-- Includes milestone stats such as GPA, uptime, honors, and deployment improvement
+- Split layout: bio + quick facts rotator on the left, tech-stack visual on the right (hidden on tablet/mobile)
+- **Quick facts rotator**: 6 slides cycling every 3200ms with progress dots, hover/focus pause, `.is-paused` class, reduced-motion fallback
+- **Intro stats strip**: GPA 3.7/4.0 and Dean's Lister 4x with scroll-triggered count-up animation
+- **3 experience cards** with distinct accent colors (gold FDC, green PLV, blue VCRoad), staggered entrance via IntersectionObserver
+- **8 achievement cards** with full-bleed background images, gradient-overlaid info panels, and colored category tags (Dean's List x4, Civil Service Professional, Kuya Win Scholar, People's Choice Award, Excellence in HCI)
+- Descriptive alt text on all images; focus-visible rings on interactive cards
 
-### 4. Skills & Certifications
-- Displays skill categories in interactive filter tabs
-- Includes cards for programming, development tools, networking, hardware, and professional strengths
-- Features a certification highlight card and recognition list
-- Uses subtle reveal animations for a richer experience
+### 4. Skills Section
+- **6 filter tabs** (All, Programming, Dev Tools, Networking, Hardware, Professional) with animated stagger transitions
+- **Featured card**: Frameworks & Platforms spans 2 columns, gold left border, "Core Specialization" badge
+- **6 skill category cards**: Programming Languages, Frameworks & Platforms, Development Tools, Networking, Hardware & Systems, Professional Strengths
+- **Skill-item micro-interactions**: hover scale, color shift, padding expansion
+- **4 Credly certification badges** in a horizontal strip with "Verified Badges" label, hover effects, external-link icon, staggered entrance animation
+- Staggered card entrance via IntersectionObserver
 
 ### 5. Projects Section
-- A dedicated section for featured work
-- Currently structured as a placeholder area for future project cards and case studies
+- **4 project cards** in alternating layout (media-left/content-right, reversed on cards 2 and 4)
+- **VCRoad** — Traffic Monitoring Platform (Flutter, Firebase, Google Maps API), **carousel** with 4 screenshots
+- **FDC** — OS Deployment Optimization (Clonezilla, ERP), **carousel** with 4 work photos
+- **PLV** — Faculty Evaluation System (System Administration), single SVG thumbnail
+- **TapTapGo** — Mobile Endless Runner (Unity, C#), animated GIF preview
+- **Carousel**: prev/next arrows (show on hover), clickable dots, auto-advance every 4 seconds, pauses on hover/focus
+- **Lightbox**: click any image to view full-size overlay (close via button, backdrop, or Escape key)
+- **Entrance animation**: staggered fade+slide via IntersectionObserver
+- **Bottom CTA** — "Explore all projects on GitHub" pill button
+- All cards share a fixed-height media area with uniform image sizing
 
 ### 6. Contact Section
-- Includes contact channels and a contact form
-- Supports client-side validation for name, email, subject, and message
-- Shows a status message after submission attempts
+- Contact channel cards (GitHub, LinkedIn) with hover-shift effect
+- Availability indicator with pulsing green dot
+- Contact form with floating labels, client-side validation, simulated submission with status feedback
+- Staggered fade+slide entrance
 
 ### 7. Footer
-- Displays copyright information and social links
+- Copyright information and social links (GitHub, LinkedIn)
 
 ## Features
 
 - Responsive layout for desktop and mobile screens
-- Structured, reusable HTML sections for easier editing
-- Layered CSS architecture for base, layout, and component styles
-- Modular JavaScript with feature-based organization
-- Animated reveal effects using Intersection Observer
-- Smooth scrolling and section-aware navigation
-- Interactive skills filter system
-- Accessible form structure with live status messaging
-- No build step required; it works as a static website
+- Dynamic section loading via sequential `fetch()` + `insertAdjacentHTML`
+- Layered CSS architecture (variables, reset, typography, utilities, animations, layout, components)
+- Modular ES module JavaScript with feature-based organization
+- Intersection Observer for scroll-triggered reveals, count-up animations, and carousel auto-advance
+- Interactive skill category filter with animated stagger transitions
+- Image carousels with auto-slide, hover pause, dot navigation, and lightbox
+- Accessible contact form with live validation messaging
+- Dark mode support via `prefers-color-scheme`
+- Full `prefers-reduced-motion` support (every component respects it)
+- No build step required; works as a static website
 
 ## Tech Stack
 
 - HTML5 for semantic structure
-- CSS3 with custom properties and modular import-based styling
-- Vanilla JavaScript with ES modules
-- Lightweight progressive enhancements such as Intersection Observer and form validation
+- CSS3 with custom properties, CSS Grid, Flexbox, and keyframe animations
+- Vanilla JavaScript (ES modules) with Intersection Observer
+- Static file hosting — no framework or build tooling
 
 ## Getting Started
 
-Because the page loads section HTML dynamically, it is best to preview it through a local web server instead of opening the file directly.
+Because the page loads section HTML dynamically, preview it through a local web server.
 
 ### Option 1: Python
 
@@ -107,11 +123,7 @@ Because the page loads section HTML dynamically, it is best to preview it throug
 python -m http.server 8000
 ```
 
-Then open:
-
-```text
-http://127.0.0.1:8000/
-```
+Then open `http://127.0.0.1:8000/`.
 
 ### Option 2: Node.js
 
@@ -119,45 +131,42 @@ http://127.0.0.1:8000/
 npx http-server -p 8000
 ```
 
-Then open:
-
-```text
-http://127.0.0.1:8000/
-```
+Then open `http://127.0.0.1:8000/`.
 
 ## Customization Guide
 
 ### Update site content
-Edit the HTML files in the `sections/` folder to change:
-- hero message and headline
-- about summary and experience cards
-- skills and certifications content
-- project highlights
-- contact details and form messaging
+Edit HTML files in `sections/`:
+- `hero.html` — headline, role rotator text, domain badges, CTA links
+- `about.html` — bio, experience cards, achievement cards, quick facts
+- `skills.html` — skill categories, filter tabs, credential badges
+- `projects.html` — project cards, carousel images, metrics
+- `contact.html` — contact details, form labels
 
 ### Update styles
-Modify files inside the `css/` folder to change:
-- colors and spacing
-- typography and layout
-- button and card appearance
-- animation timing and visual polish
+Modify files in `css/`:
+- `base/variables.css` — colors, spacing, fonts, container width
+- `layout/` — section-specific layout and appearance
+- `base/animations.css` — keyframe definitions, timing
 
 ### Update behavior
-Edit JavaScript files in the `js/` folder to change:
-- navigation behavior
-- section reveal interactions
-- skill filtering logic
-- contact form validation messages
+Edit JavaScript files in `js/components/`:
+- `navbar.js` — nav items, scroll behavior, active detection
+- `hero.js` — role rotator timing, type speed
+- `about.js` — rotator interval, count-up animation
+- `skills.js` — filter logic, badge entrance
+- `projects.js` — carousel speed, lightbox behavior
+- `contact.js` — validation rules, form messaging
 
 ### Replace assets
-Add or replace images in `assets/images/` and update the relevant HTML references.
+Add or replace images in `assets/images/` and update the corresponding HTML `src` attributes.
 
 ## Notes
 
-- The projects section is currently a placeholder and can be expanded with real portfolio items.
-- The contact links and social links may need to be updated with real URLs before publishing.
-- The contact form currently handles front-end validation and feedback; it does not yet submit data to a backend service.
+- The contact form handles front-end validation and feedback; it does not submit data to a backend service.
+- The navbar, hero, and section content are dynamically generated from JavaScript arrays where applicable.
+- Certificate badge images are linked to public Credly verification pages.
 
 ## Browser Support
 
-The site is designed for modern browsers with support for ES modules, CSS custom properties, and Intersection Observer.
+Designed for modern browsers with support for ES modules, CSS custom properties, CSS Grid, and Intersection Observer.
