@@ -1,21 +1,97 @@
-# Roger Cabaylo Portfolio
+# Roger Cabaylo — Portfolio
 
-A modern, modular one-page portfolio website built with plain HTML, CSS, and JavaScript. Sections are loaded dynamically via `fetch()` into a single shell, keeping the codebase organized without a build step.
+Personal portfolio of Roger Cabaylo, an IT & Mobile Solutions Engineer. Built with vanilla HTML, CSS, and JavaScript as a modular static site — sections load dynamically via `fetch()` with no build step. Hosted on Firebase.
 
-## Overview
+Showcases professional background in Android/Flutter development, IT operations, networking, system administration, and academic achievements.
 
-This portfolio showcases:
-- professional background in IT and software development
-- experience in system administration, support, and mobile development
-- academic and certification highlights
-- a contact section for opportunities and collaborations
+<details>
+<summary><strong>Features</strong></summary>
 
-## Website Structure
+- **Dynamic section loading** — sequential `fetch()` + `insertAdjacentHTML`, no bundler required
+- **Hero** — typewriter role rotator cycling through 6 IT roles, domain badges with staggered reveal, "Open for opportunities" pulsing badge
+- **About** — split layout with intro stats (GPA 3.7, 4× Dean's Lister), quick facts rotator with progress dots, 3 experience cards with distinct accent colors, 8 achievement/certification cards with lightbox
+- **Skills** — 6 filter-tab categories with animated stagger transitions, featured "Frameworks & Platforms" card spanning 2 columns, 4 Credly badges with verification links, "Continuous Learning" tag
+- **Projects** — 4 project cards with alternating media/content layout, image carousels (17 VCRoad screenshots, 20 FDC work photos, 5 TapTapGo GIFs), auto-advance with hover pause and dot navigation, full-screen lightbox overlay
+- **Contact** — floating-label form with client-side validation, GitHub and LinkedIn channel cards with hover-shift effect, availability indicator
+- **Responsive** — desktop navigation with per-letter hover effects, bottom mobile nav bar with SVG icons
+- **Dark mode** — automatic via `prefers-color-scheme`
+- **Accessibility** — full `prefers-reduced-motion` support, `:focus-visible` rings, ARIA labels and roles throughout
+- **Firebase hosting** — single-command deploy
+
+</details>
+
+<details>
+<summary><strong>Technology Stack</strong></summary>
+
+| Layer | Technology |
+|---|---|
+| **Markup** | HTML5 with semantic elements and JSON-LD structured data |
+| **Styling** | CSS3 with custom properties, CSS Grid, Flexbox, `@keyframes` animations |
+| **Logic** | Vanilla JavaScript (ES modules), Intersection Observer, `requestAnimationFrame` |
+| **Hosting** | Firebase Hosting (`portfoliohub-89725` → `rogercabaylo.web.app`) |
+| **Fonts** | Poppins via Google Fonts |
+
+</details>
+
+<details>
+<summary><strong>Architecture</strong></summary>
+
+```
+index.html                  # Shell: loads sections via fetch(), fires custom event
+├── sections/               # HTML partials (7 files)
+├── css/
+│   ├── main.css            # Entry point: @imports all partials
+│   ├── base/               # Variables, reset, typography, utilities, animations
+│   ├── layout/             # Section-specific styles
+│   └── components/         # Reusable UI (buttons, cards)
+├── js/
+│   ├── main.js             # Bootloader — imports all component modules
+│   ├── components/         # Per-section behavior
+│   ├── animations/         # IntersectionObserver-based reveal
+│   └── utils/              # Shared helpers (scroll, debounce)
+└── assets/                 # Images, icons — served from Firebase, not in git
+```
+
+**Data flow:** `index.html` → sequential `fetch()` of sections → `portfolio:sections-loaded` custom event → `main.js` boots all component modules → each module queries its DOM, attaches IntersectionObservers, event listeners, and animation controllers.
+
+</details>
+
+<details>
+<summary><strong>Installation</strong></summary>
+
+```bash
+# Clone
+git clone https://github.com/yo-gerr/my-portfolio.git
+cd my-portfolio
+
+# Serve locally (no build step required)
+python -m http.server 8000
+# or
+npx http-server -p 8000
+
+# Open http://127.0.0.1:8000
+
+# Deploy to Firebase
+firebase deploy --only hosting:rogercabaylo
+```
+
+> **Note:** `assets/` is gitignored. For local development, copy assets manually or deploy first and reference the live URLs.
+
+</details>
+
+<details>
+<summary><strong>Folder Structure</strong></summary>
 
 ```text
 .
-├── index.html                  # Main entry page that loads section partials
-├── sections/                   # Reusable HTML section templates
+├── index.html                  # Shell entry point
+├── 404.html                    # Firebase 404 page
+├── firebase.json               # Firebase hosting configuration
+├── .firebaserc                 # Firebase project aliases
+├── .gitignore                  # Git ignore rules
+├── .gitattributes              # Git attributes
+│
+├── sections/                   # HTML partials (loaded via fetch)
 │   ├── navbar.html
 │   ├── hero.html
 │   ├── about.html
@@ -23,150 +99,63 @@ This portfolio showcases:
 │   ├── projects.html
 │   ├── contact.html
 │   └── footer.html
-├── css/                        # Styles organized by responsibility
-│   ├── main.css                # Main stylesheet entry point
-│   ├── base/                   # Variables, reset, typography, utilities, animations
-│   ├── layout/                 # Section-specific layout styles
-│   └── components/             # Reusable UI component styles
-├── js/                         # JavaScript organized by feature
-│   ├── main.js                 # Bootstrap entry point
-│   ├── components/             # Section-specific behavior (navbar, hero, about, skills, projects, contact)
-│   ├── animations/             # Reveal and motion helpers
-│   └── utils/                  # Shared helper functions
-├── assets/                     # Images, icons, resume PDF, and other static assets
-├── favicon.svg                 # Site favicon
-└── README.md                   # Project documentation
+│
+├── css/
+│   ├── main.css                # @import aggregator
+│   ├── base/
+│   │   ├── variables.css       # Design tokens (colors, spacing, typography)
+│   │   ├── reset.css           # Normalize / box-sizing
+│   │   ├── typography.css      # Type scale, headings, body text
+│   │   ├── utilities.css       # Helper classes
+│   │   └── animations.css      # @keyframes definitions
+│   ├── layout/                 # Section-specific styles
+│   │   ├── navbar.css
+│   │   ├── hero.css
+│   │   ├── about.css
+│   │   ├── skills.css
+│   │   ├── projects.css
+│   │   ├── contact.css
+│   │   └── footer.css
+│   └── components/
+│       ├── buttons.css
+│       └── cards.css
+│
+├── js/
+│   ├── main.js                 # Bootloader
+│   ├── components/
+│   │   ├── navbar.js           # Nav items, active detection, smooth scroll
+│   │   ├── hero.js             # Role rotator typewriter
+│   │   ├── about.js            # Count-up animation, facts rotator, card reveals
+│   │   ├── skills.js           # Filter tabs, badge entrance animations
+│   │   ├── projects.js         # Carousels, lightbox, card reveal animations
+│   │   └── contact.js          # Form validation, channel cards
+│   ├── animations/
+│   │   └── reveal.js           # IntersectionObserver-based reveal trigger
+│   └── utils/
+│       └── helpers.js          # scrollToElement, debounce
+│
+└── assets/                     # Gitignored — deployed separately via Firebase
+    ├── images/                 # Headshot, project screenshots, work photos
+    ├── icons/badges/           # Credly badge PNGs
+    └── fonts/                  # (empty)
 ```
 
-## Included Sections
+</details>
 
-### 1. Navigation
-- Desktop horizontal navbar (fixed top) with animated per-letter hover effects
-- Bottom mobile-style navigation with SVG icons and short labels
-- Active section detection via visible-pixel comparison (rAF-throttled)
-- Smooth scrolling via `element.scrollIntoView()`
+<details>
+<summary><strong>Future Improvements</strong></summary>
 
-### 2. Hero Section
-- Kicker row with "IT Professional" label and "Open for opportunities" badge (pulsing green dot)
-- Name title, subtitle, and typewriter-style role rotator cycling through 6 IT roles
-- Value proposition paragraph and 6 domain badges (Mobile, Software, Game Dev, Cybersecurity, Networking, IT Support)
-- CTA buttons: "View Projects" (scrolls to `#projects`) and "Download Resume" (local `resume.pdf`)
-- Highlights list: ISO 25010 Validated Capstone, Civil Service Professional, Dean's Lister x4
-- Background SVG visual with radial gradient accent
-- Staggered `slideFade` entrance via CSS `--reveal-order` custom property
+- Replace `assets/` with Firebase Storage or a CDN for asset independence from git
+- Add a blog or writing section
+- Connect the contact form to a backend (Firebase Functions + email service)
+- Add CSS minification and JS bundling via a lightweight build script
+- Unit or E2E tests for carousel, lightbox, and filter logic
+- i18n support (Filipino/English toggle)
 
-### 3. About Section
-- Split layout: bio + quick facts rotator on the left, tech-stack visual on the right (hidden on tablet/mobile)
-- **Quick facts rotator**: 6 slides cycling every 3200ms with progress dots, hover/focus pause, `.is-paused` class, reduced-motion fallback
-- **Intro stats strip**: GPA 3.7/4.0 and Dean's Lister 4x with scroll-triggered count-up animation
-- **3 experience cards** with distinct accent colors (gold FDC, green PLV, blue VCRoad), staggered entrance via IntersectionObserver
-- **8 achievement cards** with full-bleed background images, gradient-overlaid info panels, and colored category tags (Dean's List x4, Civil Service Professional, Kuya Win Scholar, People's Choice Award, Excellence in HCI)
-- Descriptive alt text on all images; focus-visible rings on interactive cards
+</details>
 
-### 4. Skills Section
-- **6 filter tabs** (All, Programming, Dev Tools, Networking, Hardware, Professional) with animated stagger transitions
-- **Featured card**: Frameworks & Platforms spans 2 columns, gold left border, "Core Specialization" badge
-- **6 skill category cards**: Programming Languages, Frameworks & Platforms, Development Tools, Networking, Hardware & Systems, Professional Strengths
-- **Skill-item micro-interactions**: hover scale, color shift, padding expansion
-- **4 Credly certification badges** in a horizontal strip with "Verified Badges" label, hover effects, external-link icon, staggered entrance animation
-- Staggered card entrance via IntersectionObserver
+## License
 
-### 5. Projects Section
-- **4 project cards** in alternating layout (media-left/content-right, reversed on cards 2 and 4)
-- **VCRoad** — Traffic Monitoring Platform (Flutter, Firebase, Google Maps API), **carousel** with 4 screenshots
-- **FDC** — OS Deployment Optimization (Clonezilla, ERP), **carousel** with 4 work photos
-- **PLV** — Faculty Evaluation System (System Administration), single SVG thumbnail
-- **TapTapGo** — Mobile Endless Runner (Unity, C#), animated GIF preview
-- **Carousel**: prev/next arrows (show on hover), clickable dots, auto-advance every 4 seconds, pauses on hover/focus
-- **Lightbox**: click any image to view full-size overlay (close via button, backdrop, or Escape key)
-- **Entrance animation**: staggered fade+slide via IntersectionObserver
-- **Bottom CTA** — "Explore all projects on GitHub" pill button
-- All cards share a fixed-height media area with uniform image sizing
+All Rights Reserved. &copy; 2026 Roger Cabaylo.
 
-### 6. Contact Section
-- Contact channel cards (GitHub, LinkedIn) with hover-shift effect
-- Availability indicator with pulsing green dot
-- Contact form with floating labels, client-side validation, simulated submission with status feedback
-- Staggered fade+slide entrance
-
-### 7. Footer
-- Copyright information and social links (GitHub, LinkedIn)
-
-## Features
-
-- Responsive layout for desktop and mobile screens
-- Dynamic section loading via sequential `fetch()` + `insertAdjacentHTML`
-- Layered CSS architecture (variables, reset, typography, utilities, animations, layout, components)
-- Modular ES module JavaScript with feature-based organization
-- Intersection Observer for scroll-triggered reveals, count-up animations, and carousel auto-advance
-- Interactive skill category filter with animated stagger transitions
-- Image carousels with auto-slide, hover pause, dot navigation, and lightbox
-- Accessible contact form with live validation messaging
-- Dark mode support via `prefers-color-scheme`
-- Full `prefers-reduced-motion` support (every component respects it)
-- No build step required; works as a static website
-
-## Tech Stack
-
-- HTML5 for semantic structure
-- CSS3 with custom properties, CSS Grid, Flexbox, and keyframe animations
-- Vanilla JavaScript (ES modules) with Intersection Observer
-- Static file hosting — no framework or build tooling
-
-## Getting Started
-
-Because the page loads section HTML dynamically, preview it through a local web server.
-
-### Option 1: Python
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://127.0.0.1:8000/`.
-
-### Option 2: Node.js
-
-```bash
-npx http-server -p 8000
-```
-
-Then open `http://127.0.0.1:8000/`.
-
-## Customization Guide
-
-### Update site content
-Edit HTML files in `sections/`:
-- `hero.html` — headline, role rotator text, domain badges, CTA links
-- `about.html` — bio, experience cards, achievement cards, quick facts
-- `skills.html` — skill categories, filter tabs, credential badges
-- `projects.html` — project cards, carousel images, metrics
-- `contact.html` — contact details, form labels
-
-### Update styles
-Modify files in `css/`:
-- `base/variables.css` — colors, spacing, fonts, container width
-- `layout/` — section-specific layout and appearance
-- `base/animations.css` — keyframe definitions, timing
-
-### Update behavior
-Edit JavaScript files in `js/components/`:
-- `navbar.js` — nav items, scroll behavior, active detection
-- `hero.js` — role rotator timing, type speed
-- `about.js` — rotator interval, count-up animation
-- `skills.js` — filter logic, badge entrance
-- `projects.js` — carousel speed, lightbox behavior
-- `contact.js` — validation rules, form messaging
-
-### Replace assets
-Add or replace images in `assets/images/` and update the corresponding HTML `src` attributes.
-
-## Notes
-
-- The contact form handles front-end validation and feedback; it does not submit data to a backend service.
-- The navbar, hero, and section content are dynamically generated from JavaScript arrays where applicable.
-- Certificate badge images are linked to public Credly verification pages.
-
-## Browser Support
-
-Designed for modern browsers with support for ES modules, CSS custom properties, CSS Grid, and Intersection Observer.
+This project and its contents — including design, code, images, and documentation — are the intellectual property of Roger Cabaylo. You may view and reference the code for inspiration, but you may not copy, redistribute, or use any portion of this project for commercial or personal purposes without explicit written permission.
