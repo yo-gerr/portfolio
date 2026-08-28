@@ -25,5 +25,8 @@ export function createElement(tag, config = {}) {
 export function scrollToElement(element) {
   if (!element) return;
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  element.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+  const navbar = document.querySelector('.navbar');
+  const navbarHeight = navbar && getComputedStyle(navbar).display !== 'none' ? navbar.offsetHeight : 0;
+  const top = element.getBoundingClientRect().top + window.scrollY - navbarHeight - 12;
+  window.scrollTo({ top: Math.max(top, 0), behavior: prefersReduced ? 'auto' : 'smooth' });
 }

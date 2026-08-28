@@ -19,10 +19,25 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://rogercabaylo.web.app" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFF5F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A181C" media="(prefers-color-scheme: dark)" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="css/main.css" />
 
     <script type="application/ld+json">
@@ -39,7 +54,7 @@
     }
     </script>
   </head>
-  <body>
+  <body data-od-id="body">
     <div id="navbar-root"></div>
     <main id="page-sections"></main>
     <div id="footer-root"></div>
@@ -66,23 +81,25 @@
         { target: '#footer-root', file: 'sections/footer.html' }
       ];
 
-      async function loadSection({ target, file }) {
-        const targetEl = document.querySelector(target);
-        if (!targetEl) return;
-
+      async function fetchSection(file) {
         try {
           const response = await fetch(file);
           if (!response.ok) throw new Error('Unable to load section');
-          const html = await response.text();
-          targetEl.insertAdjacentHTML('beforeend', html);
+          return await response.text();
         } catch (error) {
           console.warn('Failed to load section', file, error);
+          return '';
         }
       }
 
-      for (const section of sectionFiles) {
-        await loadSection(section);
-      }
+      const htmls = await Promise.all(sectionFiles.map((s) => fetchSection(s.file)));
+      htmls.forEach((html, i) => {
+        if (!html) return;
+        const target = sectionFiles[i].target;
+        const targetEl = document.querySelector(target);
+        if (!targetEl) return;
+        targetEl.insertAdjacentHTML('beforeend', html);
+      });
       document.documentElement.dataset.sectionsLoaded = 'true';
       document.dispatchEvent(new CustomEvent('portfolio:sections-loaded'));
     </script>

@@ -1,161 +1,157 @@
-# Roger Cabaylo — Portfolio
+# Roger Cabaylo - Portfolio
 
-Personal portfolio of Roger Cabaylo, an IT & Mobile Solutions Engineer. Built with vanilla HTML, CSS, and JavaScript as a modular static site — sections load dynamically via `fetch()` with no build step. Hosted on Firebase.
+Personal portfolio for Roger Cabaylo, an IT and Mobile Solutions Engineer. The site presents experience, skills, verified credentials, selected projects, and contact links in a modular static site built with vanilla HTML, CSS, and JavaScript.
 
-Showcases professional background in Android/Flutter development, IT operations, networking, system administration, and academic achievements.
+Live site: [rogercabaylo.web.app](https://rogercabaylo.web.app)
 
-<details>
-<summary><strong>Features</strong></summary>
+## Features
 
-- **Dynamic section loading** — sequential `fetch()` + `insertAdjacentHTML`, no bundler required
-- **Hero** — typewriter role rotator cycling through 6 IT roles, domain badges with staggered reveal, "Open for opportunities" pulsing badge
-- **About** — split layout with intro stats (GPA 3.7, 4× Dean's Lister), quick facts rotator with progress dots, 3 experience cards with distinct accent colors, 8 achievement/certification cards with lightbox
-- **Skills** — 6 filter-tab categories with animated stagger transitions, featured "Frameworks & Platforms" card spanning 2 columns, 4 Credly badges with verification links, "Continuous Learning" tag
-- **Projects** — 4 project cards with alternating media/content layout, image carousels (17 VCRoad screenshots, 20 FDC work photos, 5 TapTapGo GIFs), auto-advance with hover pause and dot navigation, full-screen lightbox overlay
-- **Contact** — floating-label form with client-side validation, GitHub and LinkedIn channel cards with hover-shift effect, availability indicator
-- **Responsive** — desktop navigation with per-letter hover effects, bottom mobile nav bar with SVG icons
-- **Dark mode** — automatic via `prefers-color-scheme`
-- **Accessibility** — full `prefers-reduced-motion` support, `:focus-visible` rings, ARIA labels and roles throughout
-- **Firebase hosting** — single-command deploy
+- Modular section loading for the navbar, hero, about, skills, projects, contact, and footer sections
+- Hero role rotator, staggered reveal animations, opportunity status, domain badges, and rotating quick facts
+- About section with professional experience cards and achievement/certification cards
+- Skills section with six filter categories, six skill cards, a featured Flutter and Firebase specialization, and six Credly badge links
+- Projects section featuring VCRoad, FDC OS deployment, and TapTapGo
+- Project image carousels with autoplay, previous/next controls, dot navigation, hover/focus pause, and reduced-motion support
+- Image lightbox for project and achievement media
+- Contact links for GitHub and LinkedIn, plus a Firestore-backed contact form
+- Private Firestore contact inbox at `admin.html`, protected by Firebase Email/Password Authentication
+- Custom themed `404.html` recovery page with portfolio navigation and theme toggle
+- Five-minute submission cooldown and five successful submissions per browser per day
+- Responsive 12-column bento layout that becomes single-column on smaller screens
+- Desktop navigation with active-section detection and a fixed mobile bottom navigation bar with Home, About, Skills, Work, Contact, and theme controls
+- Responsive navigation reserves space for the mobile bar, including device safe-area insets, so content remains accessible above it
+- Manual light/dark theme toggle persisted with `localStorage`, with a `prefers-color-scheme` fallback and single-tap mobile support
+- Semantic HTML, JSON-LD metadata, focus-visible styles, ARIA labels, live status regions, lazy-loaded images, and reduced-motion support
+- Firebase Hosting deployment with no build step
 
-</details>
+## Design System
 
-<details>
-<summary><strong>Technology Stack</strong></summary>
+The interface uses a **neo-brutalist, neo-pop** visual direction: flat high-contrast surfaces, thick black borders, offset shadows, bento-grid composition, and patterned backgrounds. The palette deliberately combines a warm neutral base with bright pop accents:
 
-| Layer | Technology |
-|---|---|
-| **Markup** | HTML5 with semantic elements and JSON-LD structured data |
-| **Styling** | CSS3 with custom properties, CSS Grid, Flexbox, `@keyframes` animations |
-| **Logic** | Vanilla JavaScript (ES modules), Intersection Observer, `requestAnimationFrame` |
-| **Hosting** | Firebase Hosting (`portfoliohub-89725` → `rogercabaylo.web.app`) |
-| **Fonts** | Poppins via Google Fonts |
+| Token | Light theme | Dark theme |
+|---|---|---|
+| Background | `#FFFBF0` | `#111111` |
+| Surface | `#FFFFFF` | `#1E1E1E` |
+| Primary ink | `#111111` | `#F2EFEA` |
+| Accent | `#E89A1E` | `#FFE600` |
+| Yellow | `#FFE600` | `#FFE600` |
+| Pink | `#FF3B5C` | `#FF3B5C` |
+| Blue | `#2B5BFF` | `#5B8CFF` |
+| Mint | `#0AE8A8` | `#0AE8A8` |
+| Orange | `#FF6B00` | `#FF6B00` |
 
-</details>
+Typography uses Outfit for display headings, Karla for body copy, and IBM Plex Mono for metadata and technical labels. Design tokens, color themes, spacing, radii, shadows, and background patterns are defined in `css/base/variables.css`.
 
-<details>
-<summary><strong>Architecture</strong></summary>
+## Architecture
 
-```
-index.html                  # Shell: loads sections via fetch(), fires custom event
-├── sections/               # HTML partials (7 files)
+```text
+index.html                  # Public static shell, metadata, and section loader
+404.html                   # Branded missing-route recovery page
+admin.html                 # Private contact inbox entry point
+firebase.json              # Firebase Hosting and Firestore deployment configuration
+firestore.rules            # Firestore authorization and field validation rules
+├── sections/               # HTML partials injected into shell containers
 ├── css/
-│   ├── main.css            # Entry point: @imports all partials
+│   ├── main.css            # CSS entry point; imports all partials
 │   ├── base/               # Variables, reset, typography, utilities, animations
-│   ├── layout/             # Section-specific styles
-│   └── components/         # Reusable UI (buttons, cards)
+│   ├── layout/             # Section-specific responsive styles
+│   └── components/         # Shared buttons, cards, and admin layout
 ├── js/
-│   ├── main.js             # Bootloader — imports all component modules
-│   ├── components/         # Per-section behavior
-│   ├── animations/         # IntersectionObserver-based reveal
-│   └── utils/              # Shared helpers (scroll, debounce)
-└── assets/                 # Images, icons — served from Firebase, not in git
+│   ├── main.js             # Component bootloader
+│   ├── firebase.js         # Firebase Web SDK initialization
+│   ├── components/         # Navbar, theme, hero, about, skills, projects, contact, admin
+│   ├── animations/         # IntersectionObserver reveal behavior
+│   └── utils/               # Shared helper functions
+└── assets/                 # Images, badges, and project media
 ```
 
-**Data flow:** `index.html` → sequential `fetch()` of sections → `portfolio:sections-loaded` custom event → `main.js` boots all component modules → each module queries its DOM, attaches IntersectionObservers, event listeners, and animation controllers.
+### Runtime flow
 
-</details>
+1. An inline script applies the saved theme before the page renders.
+2. `index.html` requests the seven HTML partials in parallel with `Promise.all()`.
+3. Loaded markup is inserted into `#navbar-root`, `#page-sections`, and `#footer-root`.
+4. The shell dispatches `portfolio:sections-loaded`.
+5. `js/main.js` initializes navigation, theme controls, section interactions, carousels, lightbox behavior, and reveal observers once.
+6. The public contact component validates and writes submissions to Firestore. `admin.html` separately authenticates the owner and reads the inbox.
 
-<details>
-<summary><strong>Installation</strong></summary>
+The desktop navigation is used above 768px. At 768px and below, it is replaced by a fixed bottom navigation bar and the page adds matching bottom padding for touch access and safe-area insets.
+
+## UI/UX and Layout
+
+The site uses a responsive 12-column bento layout on desktop and a single-column flow on smaller screens. Sections are organized for scanning: a role-focused hero, professional background, filtered skills, project evidence, and a direct contact workflow.
+
+The visual language is intentionally neo-brutalist and neo-pop: high-contrast flat surfaces, strong borders, offset shadows, compact technical labels, colorful section accents, and patterned backgrounds. Buttons and controls have visible focus states, touch-friendly dimensions, and predictable hover behavior. Navigation becomes a fixed mobile bottom bar with safe-area padding. The contact form exposes inline validation and live status feedback, while the admin inbox provides loading, empty, error, sign-in, sign-out, refresh, and archive states.
+
+The custom 404 page keeps the same brand mark, typography, colors, pattern, theme persistence, and recovery actions as the main site. It is standalone so it remains useful even when other application assets or JavaScript modules cannot be loaded.
+
+## Project Media
+
+The current portfolio includes:
+
+- **VCRoad** - 17 screenshots
+- **FDC OS deployment** - 20 work photos
+- **TapTapGo** - 5 animated GIFs
+
+The repository ignores `assets/`, `resume.pdf`, and `favicon.svg`. A complete local preview therefore requires the asset files to be restored in their expected paths. Firebase Hosting serves the project root (`public: "."`), so those files must be present when deploying.
+
+## Local Development
+
+This is a static site and does not require a package manager or build tool. Because the page loads HTML partials with `fetch()`, use a local HTTP server instead of opening `index.html` directly.
 
 ```bash
-# Clone
 git clone https://github.com/yo-gerr/my-portfolio.git
 cd my-portfolio
 
-# Serve locally (no build step required)
+# Restore assets/, resume.pdf, and favicon.svg if they are not included locally.
+
 python -m http.server 8000
-# or
-npx http-server -p 8000
-
-# Open http://127.0.0.1:8000
-
-# Deploy to Firebase
-firebase deploy --only hosting:rogercabaylo
+# or: npx http-server -p 8000
 ```
 
-> **Note:** `assets/` is gitignored. For local development, copy assets manually or deploy first and reference the live URLs.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in a browser.
 
-</details>
+## Deployment
 
-<details>
-<summary><strong>Folder Structure</strong></summary>
+The Firebase target is `rogercabaylo`, mapped to the `portfoliohub-89725` project. After installing and authenticating with the Firebase CLI, deploy the hosting site with:
 
-```text
-.
-├── index.html                  # Shell entry point
-├── 404.html                    # Firebase 404 page
-├── firebase.json               # Firebase hosting configuration
-├── .firebaserc                 # Firebase project aliases
-├── .gitignore                  # Git ignore rules
-├── .gitattributes              # Git attributes
-│
-├── sections/                   # HTML partials (loaded via fetch)
-│   ├── navbar.html
-│   ├── hero.html
-│   ├── about.html
-│   ├── skills.html
-│   ├── projects.html
-│   ├── contact.html
-│   └── footer.html
-│
-├── css/
-│   ├── main.css                # @import aggregator
-│   ├── base/
-│   │   ├── variables.css       # Design tokens (colors, spacing, typography)
-│   │   ├── reset.css           # Normalize / box-sizing
-│   │   ├── typography.css      # Type scale, headings, body text
-│   │   ├── utilities.css       # Helper classes
-│   │   └── animations.css      # @keyframes definitions
-│   ├── layout/                 # Section-specific styles
-│   │   ├── navbar.css
-│   │   ├── hero.css
-│   │   ├── about.css
-│   │   ├── skills.css
-│   │   ├── projects.css
-│   │   ├── contact.css
-│   │   └── footer.css
-│   └── components/
-│       ├── buttons.css
-│       └── cards.css
-│
-├── js/
-│   ├── main.js                 # Bootloader
-│   ├── components/
-│   │   ├── navbar.js           # Nav items, active detection, smooth scroll
-│   │   ├── hero.js             # Role rotator typewriter
-│   │   ├── about.js            # Count-up animation, facts rotator, card reveals
-│   │   ├── skills.js           # Filter tabs, badge entrance animations
-│   │   ├── projects.js         # Carousels, lightbox, card reveal animations
-│   │   └── contact.js          # Form validation, channel cards
-│   ├── animations/
-│   │   └── reveal.js           # IntersectionObserver-based reveal trigger
-│   └── utils/
-│       └── helpers.js          # scrollToElement, debounce
-│
-└── assets/                     # Gitignored — deployed separately via Firebase
-    ├── images/                 # Headshot, project screenshots, work photos
-    ├── icons/badges/           # Credly badge PNGs
-    └── fonts/                  # (empty)
+```bash
+firebase.cmd deploy --only firestore:rules,hosting:rogercabaylo --project portfoliohub-89725
 ```
 
-</details>
+## Firebase Contact Inbox Setup
 
-<details>
-<summary><strong>Future Improvements</strong></summary>
+The contact form writes to the `contactSubmissions` Firestore collection. The public site cannot read, update, or delete those documents. The separate `admin.html` page uses Firebase Email/Password Authentication and Firestore rules to limit inbox access to one Firebase Auth user.
 
-- Replace `assets/` with Firebase Storage or a CDN for asset independence from git
-- Add a blog or writing section
-- Connect the contact form to a backend (Firebase Functions + email service)
-- Add CSS minification and JS bundling via a lightweight build script
-- Unit or E2E tests for carousel, lightbox, and filter logic
-- i18n support (Filipino/English toggle)
+Before deploying:
 
-</details>
+1. In Firebase Console for project `portfoliohub-89725`, create a Web App and enable Firestore.
+2. Enable Email/Password under Authentication > Sign-in method and add your hosting domain under Authentication > Settings > Authorized domains.
+3. Copy the Web App configuration into `js/firebase.js`, replacing each `REPLACE_...` value.
+4. Create your single admin user under Authentication > Users, copy its Firebase Auth UID, and replace `REPLACE_WITH_YOUR_FIREBASE_AUTH_UID` in `firestore.rules`.
+5. Deploy the rules and hosting with `firebase.cmd deploy --only firestore:rules,hosting:rogercabaylo --project portfoliohub-89725` on Windows, or `firebase deploy --only firestore:rules,hosting:rogercabaylo --project portfoliohub-89725` on other platforms.
+
+The form applies a five-minute cooldown and a five-successful-submissions-per-day limit using browser storage. These limits deter accidental repeat submissions but can be bypassed by clearing storage or using another browser. Strict public abuse prevention requires a trusted backend such as a Cloud Function; Firestore rules cannot count submissions by IP or enforce time windows. The Firebase Web App configuration is safe to expose in browser code; never put service-account credentials or private keys in this repository. Client-side validation improves the experience, but Firestore rules enforce the actual data limits and authorization.
+
+## Security Model
+
+- Firestore permits public creation only for documents with the expected fields, string types, allowed lengths, `new` status, and a server timestamp.
+- Public clients cannot read, update, or delete contact submissions.
+- Only the configured Firebase Auth UID can read submissions or change their status between `new` and `archived`.
+- The admin page has no public signup or password-reset UI and is marked `noindex, nofollow`.
+- Submission text is rendered with `textContent`, not HTML injection, in the admin inbox.
+- Browser-side rate limits are convenience and abuse-friction controls, not authoritative security controls.
+- No service-account credentials, private keys, or administrator tokens belong in the frontend repository.
+
+## Planned Improvements
+
+- Add optional email notifications through a trusted Firebase Function
+- Add focused automated tests for carousels, lightbox behavior, filters, and theme persistence
+- Improve keyboard interaction for image lightboxes and carousel controls
+- Add optional Filipino/English content support
+- Add a lightweight production optimization step if deployment size requires it
 
 ## License
 
-All Rights Reserved. &copy; 2026 Roger Cabaylo.
+All Rights Reserved. Copyright 2026 Roger Cabaylo.
 
-This project and its contents — including design, code, images, and documentation — are the intellectual property of Roger Cabaylo. You may view and reference the code for inspiration, but you may not copy, redistribute, or use any portion of this project for commercial or personal purposes without explicit written permission.
+This project and its contents, including design, code, images, and documentation, are the intellectual property of Roger Cabaylo. You may view and reference the code for inspiration, but you may not copy, redistribute, or use any portion of this project for commercial or personal purposes without explicit written permission.

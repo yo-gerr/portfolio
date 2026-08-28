@@ -2,34 +2,99 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 1.2rem;
+  min-height: 50px;
+  padding: 0 1.4rem;
   border-radius: 999px;
-  border: 1px solid transparent;
-  font-weight: 700;
-  transition: transform 0.2s var(--transition-ease), background-color var(--transition-speed) var(--transition-ease), color var(--transition-speed) var(--transition-ease), border-color var(--transition-speed) var(--transition-ease);
+  border: 3px solid #111111;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #111111;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background 0.15s ease, color 0.15s ease;
 }
 
 .hero-button:hover {
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111111;
 }
 
-.hero-button-primary {
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
+.hero-button--primary {
+  background: #111111;
+  color: #FFE600;
+  border-color: #111111;
+  box-shadow: 4px 4px 0 #FFFFFF;
 }
 
-.hero-button-primary:hover {
-  color: var(--color-accent-contrast);
+.hero-button--primary:hover {
+  background: #FFE600;
+  color: #111111;
+  border-color: #111111;
+  box-shadow: 6px 6px 0 #FFFFFF;
 }
 
-.hero-button-secondary {
-  background: transparent;
-  color: var(--color-text);
-  border-color: var(--color-border);
+.hero-button--secondary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #111111;
 }
 
-.hero-button-secondary:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+.hero-button--secondary:hover {
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #111111;
+}
+
+/* Theme switch — like “Open for opportunities” badge, fill + shadow invert on toggle (no animation, instant on data-theme change) */
+[data-theme='dark'] .hero-button--primary {
+  background: #FFE600;
+  color: #111111;
+  border-color: #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+[data-theme='dark'] .hero-button--primary:hover {
+  background: #111111;
+  color: #FFE600;
+  border-color: #111111;
+  box-shadow: 6px 6px 0 #111111;
+}
+
+[data-theme='dark'] .hero-button--secondary {
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #F2EFEA;
+  box-shadow: 4px 4px 0 #FFFFFF;
+}
+
+[data-theme='dark'] .hero-button--secondary:hover {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #F2EFEA;
+  box-shadow: 6px 6px 0 #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hero-button--primary {
+    background: #FFE600;
+    color: #111111;
+    border-color: #111111;
+    box-shadow: 4px 4px 0 #111111;
+  }
+  :root:not([data-theme]) .hero-button--primary:hover {
+    background: #111111;
+    color: #FFE600;
+    box-shadow: 6px 6px 0 #111111;
+  }
+  :root:not([data-theme]) .hero-button--secondary {
+    background: #111111;
+    color: #FFFFFF;
+    border-color: #F2EFEA;
+    box-shadow: 4px 4px 0 #FFFFFF;
+  }
+  :root:not([data-theme]) .hero-button--secondary:hover {
+    background: #FFFFFF;
+    color: #111111;
+    box-shadow: 6px 6px 0 #FFFFFF;
+  }
 }

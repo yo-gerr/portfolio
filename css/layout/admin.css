@@ -1,0 +1,152 @@
+.admin-page {
+  padding-top: 0;
+}
+
+.admin-shell {
+  width: min(calc(100% - 32px), var(--container-width));
+  margin: 0 auto;
+  padding: var(--spacing-2xl) 0;
+}
+
+.admin-header,
+.admin-toolbar,
+.admin-submission-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.admin-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.admin-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.admin-link:hover {
+  color: var(--color-accent);
+}
+
+.admin-link:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+
+.admin-panel {
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-xl);
+}
+
+.admin-state {
+  padding: var(--spacing-2xl) 0;
+  text-align: center;
+}
+
+.admin-state h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.admin-state p,
+.admin-empty {
+  margin: var(--spacing-md) auto var(--spacing-lg);
+  color: var(--color-text-light);
+}
+
+.admin-sign-in-form {
+  display: grid;
+  gap: var(--spacing-md);
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.admin-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.admin-submissions {
+  display: grid;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.admin-submission {
+  border: 2px solid var(--color-border);
+  padding: var(--spacing-lg);
+  background: var(--color-bg);
+}
+
+.admin-submission--new {
+  border-left: 8px solid var(--color-pop-pink);
+}
+
+.admin-submission--archived {
+  opacity: 0.72;
+}
+
+.admin-submission h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.admin-status {
+  border: 1px solid var(--color-border);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.admin-submission-meta {
+  margin-top: var(--spacing-sm);
+  color: var(--color-text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.admin-submission-message {
+  margin: var(--spacing-md) 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .admin-header,
+  .admin-toolbar,
+  .admin-submission-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .admin-panel {
+    padding: var(--spacing-md);
+  }
+}

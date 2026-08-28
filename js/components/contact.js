@@ -1,8 +1,15 @@
-const CONTACT_EMAIL = 'REDACTED';
+import { addDoc, collection, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js';
+import { db } from '../firebase.js';
+
+const CONTACT_LIMIT = 5;
+const CONTACT_COOLDOWN_MS = 5 * 60 * 1000;
+const CONTACT_LIMIT_STORAGE_KEY = 'contact-submission-limits';
 
 const FORM_MESSAGES = {
   success: "Message sent! I'll get back to you within 24 hours.",
-  error: 'Something went wrong. Please try emailing me directly at ' + CONTACT_EMAIL + '.',
+  error: 'Something went wrong. Please try again later.',
+  cooldown: 'Please wait five minutes before sending another message.',
+  dailyLimit: 'You have reached the five-message daily limit. Please try again tomorrow.',
   sending: 'Sending\u2026',
   sent: 'Sent \u2713',
   idle: 'Send Message'
@@ -18,7 +25,7 @@ const VALIDATION_MESSAGES = {
 
 export function initializeContactSection() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealEls = document.querySelectorAll('.contact-info, .contact-form-wrap');
+  const revealEls = document.querySelectorAll('.contact-info, .contact-form-cell');
 
   if (prefersReduced) {
     revealEls.forEach((el) => el.classList.add('contact--visible'));
@@ -39,20 +46,21 @@ export function initializeContactSection() {
   if (!form) return;
 
   const statusEl = document.getElementById('cf-status');
-  const submitBtn = form.querySelector('.cf-submit');
-  const submitText = submitBtn && submitBtn.querySelector('.cf-submit-text');
+  const submitBtn = form.querySelector('.btn--accent');
+  const submitText = submitBtn && submitBtn.querySelector('.submit-label');
+  const honeypot = form.querySelector('[name="website"]');
 
   function getField(id) {
     return document.getElementById(id);
   }
 
   function setError(input, message) {
-    input.classList.add('cf-error');
+    input.classList.add('form-field--invalid');
     input.setAttribute('aria-invalid', 'true');
-    let errEl = input.parentElement.querySelector('.cf-field-error');
+    let errEl = input.parentElement.querySelector('.field-msg');
     if (!errEl) {
       errEl = document.createElement('span');
-      errEl.className = 'cf-field-error';
+      errEl.className = 'field-msg';
       errEl.setAttribute('role', 'alert');
       input.parentElement.appendChild(errEl);
     }
@@ -60,9 +68,9 @@ export function initializeContactSection() {
   }
 
   function clearError(input) {
-    input.classList.remove('cf-error');
+    input.classList.remove('form-field--invalid');
     input.removeAttribute('aria-invalid');
-    const errEl = input.parentElement.querySelector('.cf-field-error');
+    const errEl = input.parentElement.querySelector('.field-msg');
     if (errEl) errEl.textContent = '';
   }
 
@@ -113,8 +121,8 @@ export function initializeContactSection() {
   function setStatus(msg, type) {
     if (!statusEl) return;
     statusEl.textContent = msg;
-    statusEl.className = 'cf-status';
-    if (type) statusEl.classList.add(`cf-status--${type}`);
+    statusEl.className = 'form-status';
+    if (type) statusEl.classList.add(`form-status--${type}`);
   }
 
   function setLoading(loading) {
@@ -125,16 +133,73 @@ export function initializeContactSection() {
     }
   }
 
+  function getSubmissionLimits() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(CONTACT_LIMIT_STORAGE_KEY) || '{}');
+      const today = new Date().toISOString().slice(0, 10);
+      const timestamps = Array.isArray(stored.timestamps) ? stored.timestamps.filter(Number.isFinite) : [];
+      return {
+        timestamps: stored.day === today ? timestamps : [],
+        lastSentAt: Number.isFinite(stored.lastSentAt) ? stored.lastSentAt : 0,
+        day: today
+      };
+    } catch {
+      return { timestamps: [], lastSentAt: 0, day: new Date().toISOString().slice(0, 10) };
+    }
+  }
+
+  function getLimitMessage() {
+    const limits = getSubmissionLimits();
+    const now = Date.now();
+    if (limits.timestamps.length >= CONTACT_LIMIT) return FORM_MESSAGES.dailyLimit;
+    if (now - limits.lastSentAt < CONTACT_COOLDOWN_MS) return FORM_MESSAGES.cooldown;
+    return '';
+  }
+
+  function recordSubmission() {
+    const limits = getSubmissionLimits();
+    const now = Date.now();
+    try {
+      localStorage.setItem(CONTACT_LIMIT_STORAGE_KEY, JSON.stringify({
+        day: limits.day,
+        lastSentAt: now,
+        timestamps: [...limits.timestamps, now].slice(-CONTACT_LIMIT)
+      }));
+    } catch {
+      // The form still works when browser storage is unavailable.
+    }
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     setStatus('');
 
     if (!validateForm()) return;
 
+    const limitMessage = getLimitMessage();
+    if (limitMessage) {
+      setStatus(limitMessage, 'error');
+      return;
+    }
+
+    if (honeypot && honeypot.value.trim()) {
+      form.reset();
+      setStatus(FORM_MESSAGES.success, 'success');
+      return;
+    }
+
     setLoading(true);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1400));
+      await addDoc(collection(db, 'contactSubmissions'), {
+        name: getField('cf-name').value.trim(),
+        email: getField('cf-email').value.trim().toLowerCase(),
+        subject: getField('cf-subject').value.trim(),
+        message: getField('cf-message').value.trim(),
+        status: 'new',
+        createdAt: serverTimestamp()
+      });
+      recordSubmission();
       setStatus(FORM_MESSAGES.success, 'success');
       form.reset();
       if (submitText) submitText.textContent = FORM_MESSAGES.sent;

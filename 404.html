@@ -1,33 +1,152 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page Not Found</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#FFFBF0" />
+    <title>404 — Page Not Found | Roger Cabaylo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Karla:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #FFFBF0;
+        --surface: #FFFFFF;
+        --ink: #111111;
+        --text-muted: #4E4A43;
+        --accent: #E89A1E;
+        --yellow: #FFE600;
+        --blue: #2B5BFF;
+        --pink: #FF3B5C;
+        --border: 3px solid var(--ink);
+        --shadow: 8px 8px 0 var(--ink);
+      }
 
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px 16px; border-radius: 3px; }
-      #message h3 { color: #888; font-weight: normal; font-size: 16px; margin: 16px 0 12px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
+      [data-theme="dark"] {
+        --bg: #111111;
+        --surface: #1E1E1E;
+        --ink: #F2EFEA;
+        --text-muted: #D8D2C9;
+        --accent: #FFE600;
+        --blue: #5B8CFF;
+        --border: 3px solid var(--ink);
+        --shadow: 8px 8px 0 var(--ink);
+      }
+
+      * { box-sizing: border-box; }
+      html { min-height: 100%; background: var(--bg); }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background-color: var(--bg);
+        background-image: linear-gradient(135deg, transparent 24%, color-mix(in srgb, var(--ink) 7%, transparent) 25%, transparent 26%, transparent 74%, color-mix(in srgb, var(--ink) 7%, transparent) 75%, transparent 76%);
+        background-size: 28px 28px;
+        font-family: 'Karla', sans-serif;
+      }
+
+      a, button { font: inherit; }
+      a { color: inherit; }
+      .page-shell { width: min(calc(100% - 32px), 1180px); margin: 0 auto; }
+      .site-header { display: flex; align-items: center; justify-content: space-between; min-height: 88px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
+      .brand-mark { width: 18px; height: 18px; border: 3px solid var(--ink); background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-8deg); }
+      .theme-toggle { width: 42px; height: 42px; display: grid; place-items: center; border: var(--border); color: var(--ink); background: var(--surface); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+      .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--surface); background: var(--ink); outline: none; }
+      .theme-toggle svg { width: 20px; height: 20px; }
+      .theme-toggle .moon { display: none; }
+      [data-theme="dark"] .theme-toggle .sun { display: none; }
+      [data-theme="dark"] .theme-toggle .moon { display: block; }
+      .main-content { display: grid; min-height: calc(100vh - 176px); place-items: center; padding: 32px 0 64px; }
+      .error-panel { position: relative; width: min(100%, 720px); border: var(--border); padding: clamp(28px, 6vw, 64px); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+      .error-panel::after { content: ''; position: absolute; width: 120px; height: 120px; right: -42px; top: -42px; border: var(--border); background: var(--pink); transform: rotate(14deg); }
+      .eyebrow { margin: 0 0 18px; color: var(--text-muted); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+      .error-code { margin: 0; color: var(--blue); font-family: 'Outfit', sans-serif; font-size: clamp(5rem, 18vw, 10rem); font-weight: 800; line-height: 0.8; letter-spacing: 0; }
+      h1 { max-width: 520px; margin: 28px 0 16px; font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 6vw, 4rem); line-height: 0.98; letter-spacing: 0; }
+      .message { max-width: 510px; margin: 0; color: var(--text-muted); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.65; }
+      .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+      .action { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border: var(--border); box-shadow: 4px 4px 0 var(--ink); font-family: 'Karla', sans-serif; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 150ms ease-out, box-shadow 150ms ease-out, background 150ms ease-out; }
+      .action:hover, .action:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); outline: none; }
+      .action--primary { background: var(--ink); color: var(--bg); }
+      .action--primary:hover, .action--primary:focus-visible { background: var(--yellow); color: var(--ink); }
+      .action--secondary { background: var(--yellow); color: var(--ink); }
+      .action--secondary:hover, .action--secondary:focus-visible { background: var(--surface); }
+      .site-footer { color: var(--text-muted); font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+      @media (max-width: 520px) {
+        .site-header { min-height: 72px; }
+        .main-content { min-height: calc(100vh - 144px); padding-top: 20px; }
+        .error-panel::after { width: 80px; height: 80px; right: -32px; top: -32px; }
+        .actions { flex-direction: column; }
+        .action { width: 100%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .action { transition: none; }
       }
     </style>
   </head>
   <body>
-    <div id="message">
-      <h2>404</h2>
-      <h1>Page Not Found</h1>
-      <p>The specified file was not found on this website. Please check the URL for mistakes and try again.</p>
-      <h3>Why am I seeing this?</h3>
-      <p>This page was generated by the Firebase Command-Line Interface. To modify it, edit the <code>404.html</code> file in your project's configured <code>public</code> directory.</p>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Roger Cabaylo home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Roger Cabaylo
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </header>
+
+      <main class="main-content">
+        <section class="error-panel" aria-labelledby="error-title">
+          <p class="eyebrow">404 / Route unavailable</p>
+          <p class="error-code" aria-hidden="true">404</p>
+          <h1 id="error-title">This page went off the map.</h1>
+          <p class="message">The link may be outdated, or the page may have moved. Let’s get you back to the portfolio and the work that is still here.</p>
+          <div class="actions">
+            <a class="action action--primary" href="index.html">Back to portfolio <span aria-hidden="true">&nbsp;&rarr;</span></a>
+            <button class="action action--secondary" id="go-back" type="button">Go back</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">IT &amp; Mobile Solutions Engineer</footer>
     </div>
+
+    <script>
+      (function () {
+        var toggle = document.getElementById('theme-toggle');
+        if (!toggle) return;
+        var goBack = document.getElementById('go-back');
+        var currentTheme = document.documentElement.getAttribute('data-theme');
+        toggle.setAttribute('aria-pressed', String(currentTheme === 'dark'));
+        toggle.setAttribute('aria-label', currentTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        if (goBack) goBack.addEventListener('click', function () { history.back(); });
+        toggle.addEventListener('click', function () {
+          var nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', nextTheme);
+          document.documentElement.style.colorScheme = nextTheme;
+          toggle.setAttribute('aria-pressed', String(nextTheme === 'dark'));
+          toggle.setAttribute('aria-label', nextTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+          try { localStorage.setItem('theme', nextTheme); } catch (error) { /* Storage is optional. */ }
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -7,10 +7,25 @@ yarn-error.log*
 firebase-debug.log*
 firebase-debug.*.log*
 
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Local environment and temporary files
+.env
+.env.*
+!.env.example
+*.local
+*.tmp
+*.temp
+*.bak
+*.swp
+
 # Firebase cache
 .firebase/
-
-# Firebase config
 
 # Uncomment this if you'd like others to create their own Firebase project.
 # For a team working on the same Firebase project(s), it is recommended to leave

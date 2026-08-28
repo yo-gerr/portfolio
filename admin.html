@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Inbox - Roger Cabaylo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+    </script>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="eyebrow">Private / Contact Inbox</p>
+          <h1 class="section-title">Messages</h1>
+        </div>
+        <div class="admin-actions">
+          <a class="admin-link" href="index.html">View portfolio</a>
+          <button class="btn btn--accent" id="admin-sign-out" type="button" hidden>Sign out</button>
+        </div>
+      </header>
+
+      <section class="admin-panel" aria-labelledby="admin-state-title">
+        <div id="admin-state" class="admin-state">
+          <h2 id="admin-state-title">Checking access...</h2>
+          <p id="admin-state-message">Please wait while your account is verified.</p>
+          <form id="admin-sign-in-form" class="admin-sign-in-form" hidden>
+            <div class="form-fields-group">
+              <label class="form-label" for="admin-email">Email address</label>
+              <input class="form-field" type="email" id="admin-email" autocomplete="username" required />
+            </div>
+            <div class="form-fields-group">
+              <label class="form-label" for="admin-password">Password</label>
+              <input class="form-field" type="password" id="admin-password" autocomplete="current-password" minlength="6" required />
+            </div>
+            <button class="btn btn--accent" id="admin-sign-in" type="submit">Sign in</button>
+          </form>
+        </div>
+        <div id="admin-inbox" hidden>
+          <div class="admin-toolbar">
+            <p id="admin-count" class="admin-count"></p>
+            <button class="admin-link" id="admin-refresh" type="button">Refresh</button>
+          </div>
+          <div id="admin-submissions" class="admin-submissions"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="js/components/admin.js"></script>
+  </body>
+</html>

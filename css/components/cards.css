@@ -1,9 +1,139 @@
-.about-card,
-.sc-card,
-.sc-cert-card,
-.sc-honors-card,
-.contact-form-card {
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
+.compartment {
+  position: relative;
+  background: var(--color-surface);
+  border: var(--border-width, 3px) solid var(--color-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.compartment:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.compartment--sage {
+  background: var(--color-pop-mint);
+  color: var(--color-ink);
+  --color-sage-ink: #111111;
+  --color-sage-muted: #333333;
+  --color-sage-border: #111111;
+  --color-text: var(--color-ink);
+  --color-text-light: #1A1A1A;
+  --color-text-faint: #333333;
+}
+
+.compartment--sky {
+  background: var(--color-pop-blue);
+  color: #FFFFFF;
+  --color-text: #FFFFFF;
+  --color-text-light: #E8F0FF;
+  --color-text-faint: #B8CCFF;
+}
+
+.compartment--sakura {
+  background: var(--color-pop-pink);
+  color: #FFFFFF;
+  --color-text: #FFFFFF;
+  --color-text-light: #FFE8EC;
+  --color-text-faint: #FFB3C0;
+}
+
+.compartment--tofu {
+  background: var(--color-pop-yellow);
+  color: #111111;
+  --color-badge-accent: #111111;
+  --color-text: #111111;
+  --color-text-light: #2B2B2B;
+  --color-text-faint: #4A4A00;
+  --color-border: #111111;
+}
+
+.compartment--pad-lg {
+  padding: var(--spacing-xl);
+}
+
+.compartment--pad {
+  padding: var(--spacing-lg);
+}
+
+.compartment--pad-sm {
+  padding: var(--spacing-md);
+}
+
+/* Status chip — brutal 2px */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.status-chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.status-chip--sage {
+  background: var(--color-pop-mint);
+  color: var(--color-ink);
+}
+
+.status-chip--sky {
+  background: var(--color-pop-blue);
+  color: #FFFFFF;
+}
+
+.status-chip--sakura {
+  background: var(--color-pop-pink);
+  color: #FFFFFF;
+}
+
+/* Tag pill — brutal 2px — theme-friendly: always white pill black text for contrast on pop */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid #111111;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.tag:hover {
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #111111;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compartment {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

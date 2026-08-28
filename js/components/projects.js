@@ -5,6 +5,7 @@ function initCarousel(el) {
   const nextBtn = el.querySelector('.project-carousel-btn--next');
   const dotsContainer = el.querySelector('.project-carousel-dots');
   const count = slides.length;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
   let interval = null;
 
@@ -38,7 +39,6 @@ function initCarousel(el) {
 
   function resetTimer() { stopTimer(); startTimer(); }
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReduced) startTimer();
 
   el.addEventListener('mouseenter', stopTimer);
@@ -94,6 +94,7 @@ export function initializeProjectsSection() {
     lbImg.alt = alt;
     lightbox.classList.add('project-lightbox--open');
     document.body.style.overflow = 'hidden';
+    closeBtn.focus();
   }
 
   function close() {
@@ -104,6 +105,23 @@ export function initializeProjectsSection() {
 
   lbImages.forEach((img) => {
     img.addEventListener('click', () => open(img.src, img.alt));
+  });
+
+  document.querySelectorAll('.achievement-card:not(.achievement-card--stat)').forEach((card) => {
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Open achievement image');
+    card.tabIndex = 0;
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('[data-lightbox]')) return;
+      const image = card.querySelector('[data-lightbox]');
+      if (image) open(image.src, image.alt);
+    });
+    card.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      const image = card.querySelector('[data-lightbox]');
+      if (image) open(image.src, image.alt);
+    });
   });
 
   closeBtn.addEventListener('click', close);

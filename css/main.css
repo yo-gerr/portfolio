@@ -1,14 +1,17 @@
-@import url("base/variables.css");
-@import url("base/reset.css");
-@import url("base/typography.css");
-@import url("base/utilities.css");
-@import url("base/animations.css");
-@import url("layout/navbar.css");
-@import url("layout/hero.css");
-@import url("layout/about.css");
-@import url("layout/skills.css");
-@import url("layout/projects.css");
-@import url("layout/contact.css");
-@import url("layout/footer.css");
-@import url("components/buttons.css");
-@import url("components/cards.css");
+@import url("./base/reset.css");
+@import url("./base/variables.css");
+@import url("./base/typography.css");
+@import url("./base/animations.css");
+@import url("./base/utilities.css");
+
+@import url("./components/buttons.css");
+@import url("./components/cards.css");
+
+@import url("./layout/navbar.css");
+@import url("./layout/hero.css");
+@import url("./layout/about.css");
+@import url("./layout/skills.css");
+@import url("./layout/projects.css");
+@import url("./layout/contact.css");
+@import url("./layout/footer.css");
+@import url("./layout/admin.css");

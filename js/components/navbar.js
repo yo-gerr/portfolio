@@ -25,16 +25,17 @@ const navIcons = {
 const shortLabels = {
   Home: 'Home',
   About: 'About',
-  Projects: 'Projects',
+  Projects: 'Work',
   Skills: 'Skills',
-  Contact: 'Contact'
+  Contact: 'Contact',
+  Work: 'Work'
 };
 
 const navItems = [
   { label: 'Home', href: '#hero' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Work', href: '#projects' },
   { label: 'Contact', href: '#contact' }
 ];
 
