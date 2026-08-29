@@ -68,12 +68,12 @@ export function initializeSkillsSection() {
 
   function revealBadges() {
     badgeCards.forEach((card, i) => {
-      setTimeout(() => card.classList.add('badge-card--visible'), i * 80);
+      setTimeout(() => card.classList.add('is-visible'), i * 80);
     });
   }
 
   if (prefersReduced) {
-    badgeCards.forEach((card) => card.classList.add('badge-card--visible'));
+    badgeCards.forEach((card) => card.classList.add('is-visible'));
   } else if (badgeCards.length) {
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -90,12 +90,12 @@ export function initializeSkillsSection() {
   /* ─── Skill Cards Entrance ─── */
 
   if (prefersReduced) {
-    cards.forEach((card) => card.classList.add('sc-card--visible'));
+    cards.forEach((card) => card.classList.add('is-visible'));
   } else {
     const cardObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('sc-card--visible');
+          entry.target.classList.add('is-visible');
           cardObserver.unobserve(entry.target);
         }
       });

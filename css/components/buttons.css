@@ -4,7 +4,7 @@
   justify-content: center;
   min-height: 50px;
   padding: 0 1.4rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 3px solid #111111;
   font-family: var(--font-body);
   font-size: 0.9375rem;
@@ -64,14 +64,14 @@
   background: #111111;
   color: #FFFFFF;
   border-color: #F2EFEA;
-  box-shadow: 4px 4px 0 #FFFFFF;
+  box-shadow: 4px 4px 0 #111111;
 }
 
 [data-theme='dark'] .hero-button--secondary:hover {
   background: #FFFFFF;
   color: #111111;
   border-color: #F2EFEA;
-  box-shadow: 6px 6px 0 #FFFFFF;
+  box-shadow: 6px 6px 0 #111111;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -90,11 +90,11 @@
     background: #111111;
     color: #FFFFFF;
     border-color: #F2EFEA;
-    box-shadow: 4px 4px 0 #FFFFFF;
+    box-shadow: 4px 4px 0 #111111;
   }
   :root:not([data-theme]) .hero-button--secondary:hover {
     background: #FFFFFF;
     color: #111111;
-    box-shadow: 6px 6px 0 #FFFFFF;
+    box-shadow: 6px 6px 0 #111111;
   }
 }

@@ -20,21 +20,17 @@
   flex-direction: column;
   overflow: hidden;
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.2s var(--transition-ease);
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.project-card:nth-child(1) { transition-delay: 0ms; }
-.project-card:nth-child(2) { transition-delay: 60ms; }
-.project-card:nth-child(3) { transition-delay: 120ms; }
-.project-card:nth-child(4) { transition-delay: 180ms; }
-
-.project-card--visible {
+.project-card[data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  transition-delay: calc(var(--reveal-order, 0) * 80ms);
 }
 
-.project-card--visible:hover {
+.project-card[data-reveal].is-visible:hover {
   box-shadow: var(--shadow-lift);
 }
 
@@ -50,8 +46,8 @@
   --color-text: #111111;
   --color-text-light: #1A1A1A;
   --color-text-faint: #333333;
-  --color-border: #111111;
-  border-color: #111111;
+  --color-border: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
 .project-card--fdc {
@@ -66,8 +62,8 @@
   --color-text: #111111;
   --color-text-light: #2B2B2B;
   --color-text-faint: #4A4A00;
-  --color-border: #111111;
-  border-color: #111111;
+  --color-border: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
 .project-card--tap {
@@ -83,7 +79,7 @@
   --color-text: #FFFFFF;
   --color-text-light: #E8F0FF;
   --color-text-faint: #B8CCFF;
-  --color-border: #FFFFFF;
+  --color-border: var(--color-ink);
   --color-accent: var(--color-pop-yellow);
 }
 

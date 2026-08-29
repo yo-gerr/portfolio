@@ -53,15 +53,15 @@ function initCarousel(el) {
 export function initializeProjectsSection() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const cards = document.querySelectorAll('.project-card');
+  const cards = document.querySelectorAll('.project-card[data-reveal]');
   if (cards.length) {
     if (prefersReduced) {
-      cards.forEach((card) => card.classList.add('project-card--visible'));
+      cards.forEach((card) => card.classList.add('is-visible'));
     } else {
       const cardObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('project-card--visible');
+            entry.target.classList.add('is-visible');
             cardObserver.unobserve(entry.target);
           }
         });

@@ -1,11 +1,11 @@
 export function initializeAboutAnimations() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cards = document.querySelectorAll('.about-exp');
+  const cards = document.querySelectorAll('.about-exp[data-reveal]');
 
   if (!cards.length) return;
 
   if (prefersReduced) {
-    cards.forEach((card) => card.classList.add('about-exp--visible'));
+    cards.forEach((card) => card.classList.add('is-visible'));
     return;
   }
 
@@ -13,7 +13,7 @@ export function initializeAboutAnimations() {
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('about-exp--visible');
+          entry.target.classList.add('is-visible');
           cardObserver.unobserve(entry.target);
         }
       });

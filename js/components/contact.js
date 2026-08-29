@@ -25,15 +25,15 @@ const VALIDATION_MESSAGES = {
 
 export function initializeContactSection() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealEls = document.querySelectorAll('.contact-info, .contact-form-cell');
+  const revealEls = document.querySelectorAll('.contact-info[data-reveal], .contact-form-cell[data-reveal]');
 
   if (prefersReduced) {
-    revealEls.forEach((el) => el.classList.add('contact--visible'));
+    revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('contact--visible');
+          entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
         }
       });

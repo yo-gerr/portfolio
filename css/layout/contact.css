@@ -40,7 +40,7 @@
   flex-direction: column;
   gap: var(--spacing-lg);
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px) scale(0.98);
   transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
@@ -48,14 +48,15 @@
   grid-column: span 7;
   padding: var(--spacing-xl);
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 80ms, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 80ms;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.contact-info.contact--visible,
-.contact-form-cell.contact--visible {
+.contact-info[data-reveal].is-visible,
+.contact-form-cell[data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  transition-delay: calc(var(--reveal-order, 0) * 80ms);
 }
 
 .contact-info-lead {
@@ -102,23 +103,28 @@
   align-items: center;
   gap: 8px;
   width: fit-content;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.contact-channel-link:hover {
-  color: var(--color-accent);
+.contact-channel-link:hover,
+.contact-channel-link:focus-visible {
+  color: var(--color-pop-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
 }
 
 .contact-channel-link span {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--color-sage-muted, var(--color-text-faint));
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.contact-channel-link:hover span {
+.contact-channel-link:hover span,
+.contact-channel-link:focus-visible span {
   transform: translateX(3px);
-  color: var(--color-accent);
+  color: var(--color-pop-blue);
 }
 
 .contact-notes {
@@ -142,6 +148,14 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--color-text-light);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.contact-note-chip:hover,
+.contact-note-chip:focus-visible {
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+  background: rgba(17, 17, 17, 0.06);
 }
 
 .contact-note-chip::before {
@@ -280,6 +294,13 @@ textarea.form-field {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .contact-info[data-reveal],
+  .contact-form-cell[data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .contact-channel span {
     transition: none !important;
   }

@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
-    <meta name="theme-color" content="#FFFBF0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFF5F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A181C" media="(prefers-color-scheme: dark)" />
     <title>404 — Page Not Found | Roger Cabaylo</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,12 +105,116 @@
       h1 { max-width: 520px; margin: 28px 0 16px; font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 6vw, 4rem); line-height: 0.98; letter-spacing: 0; }
       .message { max-width: 510px; margin: 0; color: var(--text-muted); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.65; }
       .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-      .action { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border: var(--border); box-shadow: 4px 4px 0 var(--ink); font-family: 'Karla', sans-serif; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 150ms ease-out, box-shadow 150ms ease-out, background 150ms ease-out; }
-      .action:hover, .action:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); outline: none; }
-      .action--primary { background: var(--ink); color: var(--bg); }
-      .action--primary:hover, .action--primary:focus-visible { background: var(--yellow); color: var(--ink); }
-      .action--secondary { background: var(--yellow); color: var(--ink); }
-      .action--secondary:hover, .action--secondary:focus-visible { background: var(--surface); }
+      .action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 20px;
+        border: 3px solid var(--ink);
+        border-radius: 0;
+        box-shadow: 4px 4px 0 var(--ink);
+        font-family: 'Karla', sans-serif;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 150ms ease-out, box-shadow 150ms ease-out, background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+      }
+      .action:hover, .action:focus-visible {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--ink);
+        outline: none;
+      }
+
+      .action--primary {
+        background: var(--ink);
+        color: var(--yellow);
+        border-color: var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+      .action--primary:hover, .action--primary:focus-visible {
+        background: var(--yellow);
+        color: var(--ink);
+        border-color: var(--ink);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      .action--secondary {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+      .action--secondary:hover, .action--secondary:focus-visible {
+        background: var(--ink);
+        color: var(--surface);
+        border-color: var(--ink);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      [data-theme="dark"] .action--primary {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+      [data-theme="dark"] .action--primary:hover, [data-theme="dark"] .action--primary:focus-visible {
+        background: var(--yellow);
+        color: #111111;
+        border-color: var(--ink);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      [data-theme="dark"] .action--secondary {
+        background: var(--ink);
+        color: var(--surface);
+        border-color: var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+      [data-theme="dark"] .action--secondary:hover, [data-theme="dark"] .action--secondary:focus-visible {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--ink);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      /* Fallback for users with JS disabled and no stored preference */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          --bg: #111111;
+          --surface: #1E1E1E;
+          --ink: #F2EFEA;
+          --text-muted: #D8D2C9;
+          --accent: #FFE600;
+          --blue: #5B8CFF;
+          --border: 3px solid var(--ink);
+          --shadow: 8px 8px 0 var(--ink);
+        }
+        :root:not([data-theme]) .action--primary {
+          background: var(--surface);
+          color: var(--ink);
+          border-color: var(--ink);
+          box-shadow: 4px 4px 0 var(--ink);
+        }
+        :root:not([data-theme]) .action--primary:hover, :root:not([data-theme]) .action--primary:focus-visible {
+          background: var(--yellow);
+          color: #111111;
+          border-color: var(--ink);
+          box-shadow: 6px 6px 0 var(--ink);
+        }
+        :root:not([data-theme]) .action--secondary {
+          background: var(--ink);
+          color: var(--surface);
+          border-color: var(--ink);
+          box-shadow: 4px 4px 0 var(--ink);
+        }
+        :root:not([data-theme]) .action--secondary:hover, :root:not([data-theme]) .action--secondary:focus-visible {
+          background: var(--surface);
+          color: var(--ink);
+          border-color: var(--ink);
+          box-shadow: 6px 6px 0 var(--ink);
+        }
+      }
       .site-footer { color: var(--text-muted); font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
       @media (max-width: 520px) {
@@ -162,12 +268,25 @@
         toggle.setAttribute('aria-pressed', String(currentTheme === 'dark'));
         toggle.setAttribute('aria-label', currentTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
         if (goBack) goBack.addEventListener('click', function () { history.back(); });
+
+        function updateMetaThemeColor(theme) {
+          var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+          if (!meta) {
+            meta = document.createElement('meta');
+            meta.name = 'theme-color';
+            document.head.appendChild(meta);
+          }
+          meta.content = theme === 'dark' ? '#1A181C' : '#FFF5F7';
+        }
+        updateMetaThemeColor(currentTheme);
+
         toggle.addEventListener('click', function () {
           var nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', nextTheme);
           document.documentElement.style.colorScheme = nextTheme;
           toggle.setAttribute('aria-pressed', String(nextTheme === 'dark'));
           toggle.setAttribute('aria-label', nextTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+          updateMetaThemeColor(nextTheme);
           try { localStorage.setItem('theme', nextTheme); } catch (error) { /* Storage is optional. */ }
         });
       })();

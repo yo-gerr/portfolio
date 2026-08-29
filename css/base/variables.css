@@ -47,9 +47,9 @@
 
   --container-width: 1180px;
   --gutter: 16px;
-  --radius-lg: 12px;
-  --radius-md: 10px;
-  --radius-sm: 8px;
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --radius-sm: 0px;
   --navbar-height: 72px;
   --transition-speed: 0.2s;
   --transition-ease: ease-out;
@@ -69,6 +69,9 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23C9B99A' stroke-opacity='0.18' stroke-width='1.6'/%3E%3C/svg%3E");
   --pattern-dots:
     radial-gradient(circle at 2px 2px, #111111 1.4px, transparent 0);
+
+  --panel-accent: var(--color-pop-pink);
+  --panel-accent-size: 120px;
 }
 
 /* ─── Dark brutal — inverted high contrast ─── */
@@ -111,6 +114,9 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23FFE600' stroke-opacity='0.14' stroke-width='1.6'/%3E%3C/svg%3E");
   --pattern-dots:
     radial-gradient(circle at 2px 2px, #F2EFEA 1.4px, transparent 0);
+
+  --panel-accent: var(--color-pop-pink);
+  --panel-accent-size: 120px;
 }
 
 /* Fallback for users with JS disabled and no stored preference */
@@ -145,5 +151,8 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23FFE600' stroke-opacity='0.14' stroke-width='1.6'/%3E%3C/svg%3E");
     --pattern-dots:
       radial-gradient(circle at 2px 2px, #F2EFEA 1.4px, transparent 0);
+
+    --panel-accent: var(--color-pop-pink);
+    --panel-accent-size: 120px;
   }
 }

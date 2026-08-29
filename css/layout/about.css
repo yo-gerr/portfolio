@@ -53,21 +53,18 @@
   flex-direction: column;
   gap: var(--spacing-md);
   opacity: 0;
-  transform: translateY(14px);
-  transition: transform 0.2s var(--transition-ease), box-shadow 0.2s var(--transition-ease), opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.about-exp:nth-child(4) { transition-delay: 0ms; }
-.about-exp:nth-child(5) { transition-delay: 60ms; }
-.about-exp:nth-child(6) { transition-delay: 120ms; }
-
-.about-exp--visible {
+.about-exp[data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  transition-delay: calc(var(--reveal-order, 0) * 80ms);
 }
 
-.about-exp--visible:hover {
-  transform: translateY(-3px);
+.about-exp[data-reveal].is-visible:hover {
+  transform: translateY(-3px) scale(1);
   box-shadow: var(--shadow-lift);
 }
 
