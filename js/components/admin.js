@@ -1,3 +1,4 @@
+import { initializeTheme } from './theme.js';
 import {
   collection,
   doc,
@@ -12,6 +13,8 @@ import {
   signOut
 } from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js';
 import { auth, db } from '../firebase.js';
+
+initializeTheme();
 
 const stateEl = document.getElementById('admin-state');
 const stateTitle = document.getElementById('admin-state-title');

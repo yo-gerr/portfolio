@@ -34,6 +34,11 @@
         --pink: #FF3B5C;
         --border: 3px solid var(--ink);
         --shadow: 8px 8px 0 var(--ink);
+        --toggle-bg: var(--surface);
+        --toggle-fg: var(--ink);
+        --toggle-hover-bg: var(--ink);
+        --toggle-hover-fg: var(--surface);
+        --toggle-hover-shadow: var(--ink);
       }
 
       [data-theme="dark"] {
@@ -45,6 +50,9 @@
         --blue: #5B8CFF;
         --border: 3px solid var(--ink);
         --shadow: 8px 8px 0 var(--ink);
+        --toggle-hover-bg: #F2EFEA;
+        --toggle-hover-fg: #111111;
+        --toggle-hover-shadow: #111111;
       }
 
       * { box-sizing: border-box; }
@@ -65,8 +73,24 @@
       .site-header { display: flex; align-items: center; justify-content: space-between; min-height: 88px; }
       .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
       .brand-mark { width: 18px; height: 18px; border: 3px solid var(--ink); background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-8deg); }
-      .theme-toggle { width: 42px; height: 42px; display: grid; place-items: center; border: var(--border); color: var(--ink); background: var(--surface); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
-      .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--surface); background: var(--ink); outline: none; }
+      .theme-toggle {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border: var(--border);
+        color: var(--toggle-fg);
+        background: var(--toggle-bg);
+        box-shadow: 3px 3px 0 var(--ink);
+        cursor: pointer;
+        transition: background 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out;
+      }
+      .theme-toggle:hover, .theme-toggle:focus-visible {
+        color: var(--toggle-hover-fg);
+        background: var(--toggle-hover-bg);
+        box-shadow: 3px 3px 0 var(--toggle-hover-shadow);
+        outline: none;
+      }
       .theme-toggle svg { width: 20px; height: 20px; }
       .theme-toggle .moon { display: none; }
       [data-theme="dark"] .theme-toggle .sun { display: none; }

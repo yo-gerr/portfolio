@@ -76,19 +76,22 @@ body {
   justify-content: center;
   width: 42px;
   height: 42px;
-  border-radius: 999px;
   border: var(--border-width, 3px) solid var(--color-ink);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  border-radius: 0;
+  background: var(--toggle-bg);
+  color: var(--toggle-fg);
   cursor: pointer;
   flex-shrink: 0;
   box-shadow: 3px 3px 0 var(--color-ink);
-  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background 0.15s ease-out, color 0.15s ease-out;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--color-ink);
+  background: var(--toggle-hover-bg);
+  color: var(--toggle-hover-fg);
+  box-shadow: 3px 3px 0 var(--toggle-hover-shadow);
 }
 
 .theme-toggle:focus-visible {

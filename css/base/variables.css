@@ -58,6 +58,12 @@
   --shadow-card: 6px 6px 0 var(--color-ink);
   --shadow-lift: 8px 8px 0 var(--color-ink);
 
+  --toggle-bg: var(--color-surface);
+  --toggle-fg: var(--color-ink);
+  --toggle-hover-bg: var(--color-ink);
+  --toggle-hover-fg: var(--color-surface);
+  --toggle-hover-shadow: var(--color-ink);
+
   /* ─── Patterned backgrounds (warm brutal — more noticeable) ─── */
   --pattern-weave:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23C9B99A' stroke-opacity='0.18' stroke-width='1.6'/%3E%3C/svg%3E");
@@ -96,6 +102,11 @@
   --color-surface-strawberry: #2A1A1E;
   --shadow-card: 6px 6px 0 var(--color-ink);
   --shadow-lift: 8px 8px 0 var(--color-ink);
+  --toggle-bg: var(--color-surface);
+  --toggle-fg: var(--color-ink);
+  --toggle-hover-bg: #F2EFEA;
+  --toggle-hover-fg: #111111;
+  --toggle-hover-shadow: #111111;
   --pattern-weave:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23FFE600' stroke-opacity='0.14' stroke-width='1.6'/%3E%3C/svg%3E");
   --pattern-dots:
@@ -125,6 +136,11 @@
     --color-error: #FF3B5C;
     --shadow-card: 6px 6px 0 var(--color-ink);
     --shadow-lift: 8px 8px 0 var(--color-ink);
+    --toggle-bg: var(--color-surface);
+    --toggle-fg: var(--color-ink);
+    --toggle-hover-bg: #F2EFEA;
+    --toggle-hover-fg: #111111;
+    --toggle-hover-shadow: #111111;
     --pattern-weave:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23FFE600' stroke-opacity='0.14' stroke-width='1.6'/%3E%3C/svg%3E");
     --pattern-dots:
