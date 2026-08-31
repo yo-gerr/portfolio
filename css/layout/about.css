@@ -104,7 +104,7 @@
 .about-exp:focus-visible,
 .achievement-card:focus-visible,
 .badge-card:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-strong);
   outline-offset: 2px;
 }
 

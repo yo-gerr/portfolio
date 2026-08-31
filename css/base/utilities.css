@@ -58,7 +58,7 @@ section:not(#hero) {
 }
 
 .section-title .title-accent {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 .section-lead {
@@ -108,7 +108,7 @@ section:not(#hero) {
 
 .btn--ghost:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 /* ─── Hanko seal stamp ─── */
@@ -117,17 +117,31 @@ section:not(#hero) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: var(--hanko-size, 44px);
+  height: var(--hanko-size, 44px);
+  padding-inline-start: 2px;
   border-radius: 50%;
   background: var(--color-seal);
   color: var(--color-seal-ink);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: var(--hanko-font-size, 1.25rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   flex-shrink: 0;
   box-shadow: var(--shadow-card);
+  transition: transform 0.18s var(--transition-ease);
+}
+
+.hanko:hover {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanko,
+  .hanko:hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 @media (max-width: 768px) {

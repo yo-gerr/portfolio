@@ -38,7 +38,8 @@
 
 .compartment--sage {
   background: var(--color-pop-mint);
-  color: var(--color-ink);
+  color: #111111;
+  --color-border: #111111;
   --color-sage-ink: #111111;
   --color-sage-muted: #2B2B2B;
   --color-sage-border: #111111;
@@ -50,27 +51,29 @@
 .compartment--sky {
   background: var(--color-pop-blue);
   color: #FFFFFF;
+  --color-border: #111111;
   --color-text: #FFFFFF;
-  --color-text-light: #E8F0FF;
-  --color-text-faint: #B8CCFF;
+  --color-text-light: #FFFFFF;
+  --color-text-faint: #FFFFFF;
 }
 
 .compartment--sakura {
   background: var(--color-pop-pink);
   color: #FFFFFF;
+  --color-border: #111111;
   --color-text: #FFFFFF;
-  --color-text-light: #FFE8EC;
-  --color-text-faint: #FFB3C0;
+  --color-text-light: #FFFFFF;
+  --color-text-faint: #FFFFFF;
 }
 
 .compartment--tofu {
   background: var(--color-pop-yellow);
   color: #111111;
-  --color-badge-accent: var(--color-ink);
+  --color-badge-accent: #111111;
   --color-text: #111111;
   --color-text-light: #2B2B2B;
   --color-text-faint: #4A4A00;
-  --color-border: var(--color-ink);
+  --color-border: #111111;
 }
 
 .compartment--pad-lg {
@@ -117,17 +120,20 @@
 
 .status-chip--sage {
   background: var(--color-pop-mint);
-  color: var(--color-ink);
+  color: #111111;
+  border-color: #111111;
 }
 
 .status-chip--sky {
   background: var(--color-pop-blue);
   color: #FFFFFF;
+  border-color: #111111;
 }
 
 .status-chip--sakura {
   background: var(--color-pop-pink);
   color: #FFFFFF;
+  border-color: #111111;
 }
 
 /* Tag pill — brutal 2px — theme-friendly: always white pill black text for contrast on pop */

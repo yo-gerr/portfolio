@@ -108,7 +108,7 @@
 
 .contact-channel-link:hover,
 .contact-channel-link:focus-visible {
-  color: var(--color-pop-blue);
+  color: var(--color-sage-ink, var(--color-text));
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-decoration-color: currentColor;
@@ -124,7 +124,7 @@
 .contact-channel-link:hover span,
 .contact-channel-link:focus-visible span {
   transform: translateX(3px);
-  color: var(--color-pop-blue);
+  color: var(--color-sage-ink, var(--color-text));
 }
 
 .contact-notes {
@@ -153,8 +153,8 @@
 
 .contact-note-chip:hover,
 .contact-note-chip:focus-visible {
-  color: var(--color-ink);
-  border-color: var(--color-ink);
+  color: var(--color-sage-ink);
+  border-color: var(--color-sage-border);
   background: rgba(17, 17, 17, 0.06);
 }
 
@@ -230,7 +230,7 @@ textarea.form-field {
 }
 
 .form-field--invalid {
-  border-color: var(--color-sakura-strong);
+  border-color: var(--color-error);
 }
 
 .form-honeypot {
@@ -243,14 +243,14 @@ textarea.form-field {
 }
 
 .form-field--invalid:focus-visible {
-  border-color: var(--color-sakura-strong);
+  border-color: var(--color-error);
   box-shadow: 0 0 0 3px var(--color-surface-sakura);
 }
 
 .field-msg {
   font-size: 12px;
   font-weight: 500;
-  color: var(--color-sakura-strong);
+  color: var(--color-error);
   min-height: 14px;
 }
 
@@ -271,11 +271,11 @@ textarea.form-field {
 }
 
 .form-status--success {
-  color: var(--color-pulse);
+  color: var(--color-success);
 }
 
 .form-status--error {
-  color: var(--color-sakura-strong);
+  color: var(--color-error);
 }
 
 /* ─── Responsive ─── */

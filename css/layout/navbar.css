@@ -35,12 +35,6 @@ body {
   white-space: nowrap;
 }
 
-.nav-brand .hanko {
-  width: 34px;
-  height: 34px;
-  font-size: 1rem;
-}
-
 .nav-brand-mark {
   display: inline-block;
   width: 18px;
@@ -95,7 +89,7 @@ body {
 }
 
 .theme-toggle:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-strong);
   outline-offset: 2px;
 }
 
@@ -156,7 +150,7 @@ body {
 }
 
 .nav-menu a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 .nav-menu a:hover::after {
@@ -236,7 +230,7 @@ body {
 
 .bottom-nav-menu a:hover,
 .bottom-nav-menu a.active {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 .bottom-nav-menu a.active {

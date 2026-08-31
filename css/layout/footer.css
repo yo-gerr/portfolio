@@ -12,9 +12,8 @@
 }
 
 .footer .hanko {
-  width: 38px;
-  height: 38px;
-  font-size: 1.05rem;
+  --hanko-size: 38px;
+  --hanko-font-size: 1.05rem;
   flex-shrink: 0;
 }
 
@@ -49,7 +48,7 @@
 }
 
 .footer-meta a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 .footer-meta-divider {

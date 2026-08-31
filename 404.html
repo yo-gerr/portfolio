@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FFF5F7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1A181C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFBF0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
     <title>404 — Page Not Found | Roger Cabaylo</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +33,7 @@
         --accent: #E89A1E;
         --yellow: #FFE600;
         --blue: #2B5BFF;
-        --pink: #FF3B5C;
+        --pink: #E0284A;
         --border: 3px solid var(--ink);
         --shadow: 8px 8px 0 var(--ink);
         --toggle-bg: var(--surface);
@@ -49,7 +49,7 @@
         --ink: #F2EFEA;
         --text-muted: #D8D2C9;
         --accent: #FFE600;
-        --blue: #5B8CFF;
+        --blue: #3B4FD8;
         --border: 3px solid var(--ink);
         --shadow: 8px 8px 0 var(--ink);
         --toggle-hover-bg: #F2EFEA;
@@ -276,7 +276,7 @@
             meta.name = 'theme-color';
             document.head.appendChild(meta);
           }
-          meta.content = theme === 'dark' ? '#1A181C' : '#FFF5F7';
+          meta.content = theme === 'dark' ? '#111111' : '#FFFBF0';
         }
         updateMetaThemeColor(currentTheme);
 

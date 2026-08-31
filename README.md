@@ -8,6 +8,7 @@ Live site: [rogercabaylo.web.app](https://rogercabaylo.web.app)
 
 - Modular section loading for the navbar, hero, about, skills, projects, contact, and footer sections
 - Hero role rotator, staggered reveal animations, opportunity status, domain badges, and rotating quick facts
+- Hanko seal stamp brand mark (`RC` monogram) in the hero and footer, with tokenized sizing and a stamped hover interaction that respects reduced motion
 - About section with professional experience cards and achievement/certification cards
 - Skills section with six filter categories, six skill cards, a featured Flutter and Firebase specialization, and six Credly badge links
 - Projects section featuring VCRoad, FDC OS deployment, and TapTapGo
@@ -21,7 +22,7 @@ Live site: [rogercabaylo.web.app](https://rogercabaylo.web.app)
 - Desktop navigation with active-section detection and a fixed mobile bottom navigation bar with Home, About, Skills, Work, Contact, and theme controls
 - Responsive navigation reserves space for the mobile bar, including device safe-area insets, so content remains accessible above it
 - Manual light/dark theme toggle persisted with `localStorage`, with a `prefers-color-scheme` fallback and single-tap mobile support
-- Semantic HTML, JSON-LD metadata, focus-visible styles, ARIA labels, live status regions, lazy-loaded images, and reduced-motion support
+- Semantic HTML, JSON-LD metadata, focus-visible styles, ARIA labels, live status regions, lazy-loaded images, reduced-motion support, and color tokens tuned for WCAG AA contrast in both themes
 - Firebase Hosting deployment with no build step
 
 ## Design System
@@ -34,13 +35,18 @@ The interface uses a **neo-brutalist, neo-pop** visual direction: flat high-cont
 | Surface | `#FFFFFF` | `#1E1E1E` |
 | Primary ink | `#111111` | `#F2EFEA` |
 | Accent | `#E89A1E` | `#FFE600` |
+| Accent text | `#B45309` | `#FFE600` |
+| Error | `#C6003C` | `#FF3B5C` |
+| Success | `#007A55` | `#2EE6A6` |
 | Yellow | `#FFE600` | `#FFE600` |
-| Pink | `#FF3B5C` | `#FF3B5C` |
-| Blue | `#2B5BFF` | `#5B8CFF` |
+| Pink | `#E0284A` | `#E0284A` |
+| Blue | `#2B5BFF` | `#3B4FD8` |
 | Mint | `#0AE8A8` | `#0AE8A8` |
 | Orange | `#FF6B00` | `#FF6B00` |
 
 Typography uses Outfit for display headings, Karla for body copy, and IBM Plex Mono for metadata and technical labels. Design tokens, color themes, spacing, radii, shadows, and background patterns are defined in `css/base/variables.css`.
+
+Pop accent colors (yellow, pink, blue, mint, orange) are intentionally identical in both themes by design. Their panels keep fixed `#111111` outlines and panel-matched text so nothing resolves to white-on-bright in dark mode, while neutral surface cards carry the inverted white outlines. Body text and accent text are tuned to meet WCAG AA contrast (4.5:1) in both themes.
 
 ## Architecture
 
@@ -50,6 +56,7 @@ index.html                  # Public static shell, metadata, and section loader
 admin.html                 # Private contact inbox entry point
 firebase.json              # Firebase Hosting and Firestore deployment configuration
 firestore.rules            # Firestore authorization and field validation rules
+firestore.indexes.json     # Firestore composite index configuration (schema scaffold)
 ├── sections/               # HTML partials injected into shell containers
 ├── css/
 │   ├── main.css            # CSS entry point; imports all partials
@@ -99,8 +106,8 @@ The repository ignores `assets/`, `resume.pdf`, and `favicon.svg`. A complete lo
 This is a static site and does not require a package manager or build tool. Because the page loads HTML partials with `fetch()`, use a local HTTP server instead of opening `index.html` directly.
 
 ```bash
-git clone https://github.com/yo-gerr/my-portfolio.git
-cd my-portfolio
+git clone https://github.com/yo-gerr/portfolio.git
+cd portfolio
 
 # Restore assets/, resume.pdf, and favicon.svg if they are not included locally.
 

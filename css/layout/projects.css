@@ -46,8 +46,8 @@
   --color-text: #111111;
   --color-text-light: #1A1A1A;
   --color-text-faint: #333333;
-  --color-border: var(--color-ink);
-  border-color: var(--color-ink);
+  --color-border: #111111;
+  border-color: #111111;
 }
 
 .project-card--fdc {
@@ -62,8 +62,8 @@
   --color-text: #111111;
   --color-text-light: #2B2B2B;
   --color-text-faint: #4A4A00;
-  --color-border: var(--color-ink);
-  border-color: var(--color-ink);
+  --color-border: #111111;
+  border-color: #111111;
 }
 
 .project-card--tap {
@@ -77,9 +77,9 @@
   color: #FFFFFF;
   --color-metric: var(--color-pop-yellow);
   --color-text: #FFFFFF;
-  --color-text-light: #E8F0FF;
-  --color-text-faint: #B8CCFF;
-  --color-border: var(--color-ink);
+  --color-text-light: #FFFFFF;
+  --color-text-faint: #FFFFFF;
+  --color-border: #111111;
   --color-accent: var(--color-pop-yellow);
 }
 
@@ -264,7 +264,7 @@
 .project-card-metrics strong {
   font-family: var(--font-mono);
   font-size: 1rem;
-  color: var(--color-metric, var(--color-accent));
+  color: var(--color-metric, var(--color-accent-strong));
   line-height: 1.2;
 }
 
@@ -358,7 +358,7 @@
 }
 
 .project-cta-link:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   border-color: var(--color-accent);
   gap: 12px;
   box-shadow: var(--shadow-lift);

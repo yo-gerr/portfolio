@@ -47,15 +47,17 @@
   --color-text-faint: #4A4A00;
   --color-accent: #111111;
   --color-border: #111111;
-  border-color: #111111;
-  box-shadow: 6px 6px 0 #111111;
+  --color-seal: #111111;
+  --color-seal-ink: #FFE600;
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card);
   border-radius: 0;
 }
 
 /* Brutal badge on yellow */
 .hero-identity .hero-badge {
   background: var(--color-surface);
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--color-border);
   color: var(--color-ink);
   box-shadow: 3px 3px 0 var(--color-ink);
 }
@@ -153,7 +155,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--color-pulse);
-  box-shadow: 0 0 0 0 rgba(63, 155, 98, 0.45);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-pulse) 45%, transparent);
   animation: availPulse 2.4s ease-in-out infinite;
   flex-shrink: 0;
 }
@@ -315,7 +317,7 @@
 }
 
 .hero-rotator-slide strong {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   font-weight: 700;
 }
 
@@ -365,7 +367,7 @@
 }
 
 .hero-proof-value span {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 .hero-proof-label {
@@ -406,7 +408,7 @@
 }
 
 .hero-domain-badge:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   background: var(--color-accent-soft);
   transform: translate(-2px, -2px);
 }

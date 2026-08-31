@@ -32,7 +32,7 @@ export function initializeTheme() {
         generic.name = 'theme-color';
         document.head.appendChild(generic);
       }
-      generic.content = theme === 'dark' ? '#1A181C' : '#FFF5F7';
+      generic.content = theme === 'dark' ? '#111111' : '#FFFBF0';
     }
   }
 

@@ -116,7 +116,7 @@
 }
 
 .badge-card:focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-accent-strong);
   outline-offset: -3px;
   background: var(--color-surface);
   color: var(--badge-hover-text);
@@ -187,7 +187,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-badge-accent, var(--color-accent));
+  color: var(--color-badge-accent, var(--color-accent-strong));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -220,7 +220,7 @@
 
 .sc-filter:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   transform: translateY(-1px);
 }
 
@@ -411,7 +411,7 @@
 }
 
 .sc-skill-item:hover .sc-skill-name {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 .sc-skill-desc {
@@ -461,13 +461,13 @@
 
 .sc-tag:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 .sc-tag--upskill {
   border-style: dashed;
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
 }
 
 .sc-upskill-note {
