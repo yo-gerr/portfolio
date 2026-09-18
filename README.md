@@ -97,9 +97,18 @@ The current portfolio includes:
 
 - **VCRoad** - 17 screenshots
 - **FDC OS deployment** - 20 work photos
-- **TapTapGo** - 5 animated GIFs
+- **TapTapGo Delivery Rider** - 5 animated GIFs (filenames predate the 10-level build; card alt text describes current tap-to-turn delivery gameplay)
 
-The repository ignores `assets/`, `resume.pdf`, and `favicon.svg`. A complete local preview therefore requires the asset files to be restored in their expected paths. Firebase Hosting serves the project root (`public: "."`), so those files must be present when deploying.
+The repository ignores `assets/`, `resume.pdf`, `favicon.svg`, `project/Build/`, and `project/StreamingAssets/`. A complete local preview therefore requires those files to be restored in their expected paths. Firebase Hosting serves the project root (`public: "."`), so those files must be present when deploying.
+
+### TapTapGo play page restore
+
+The play page source (`project/taptapgodelivery.html`, `.css`, `.js`) and `project/taptapgo-assets/` are versioned. The Unity WebGL build output and demo video are not — restore them locally:
+
+- `project/Build/` — build the game for WebGL (Build Profiles → `webbuild`) and copy the output here.
+- `project/StreamingAssets/` — copy `demo-ttd.mp4` from the game project's `StreamingAssets` folder.
+
+Without them, the play page loads but reports its built-in "BUILD NOT FOUND" status, and the demo dialog reports the video as unavailable.
 
 ## Local Development
 

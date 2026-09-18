@@ -87,3 +87,8 @@ node_modules/
 assets/
 resume.pdf
 favicon.svg
+
+# TapTapGo play page: generated Unity WebGL output + large demo media.
+# Rebuild/copy locally (see README); mirrors taptapgodelivery's site/Build rule.
+project/Build/
+project/StreamingAssets/

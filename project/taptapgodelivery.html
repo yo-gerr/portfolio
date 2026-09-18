@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play TapTapGo Delivery Rider in your browser: 10 levels of 2D tap-timing delivery action, Unity WebGL. No install needed.">
+<meta property="og:title" content="TapTapGo Delivery Rider - Play">
+<meta property="og:description" content="Tap to turn, jump the holes, deliver on time. 10 levels, free in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rogercabaylo.web.app/project/taptapgodelivery.html">
+<meta name="theme-color" content="#f7b733">
+<link rel="icon" href="taptapgo-assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="taptapgo-assets/apple-touch-icon.png">
+<link rel="canonical" href="https://rogercabaylo.web.app/project/taptapgodelivery.html">
+<title>TapTapGo Delivery Rider - Play | Roger Cabaylo</title>
+<script>try{var t=localStorage.getItem("taptapgo:theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<link rel="stylesheet" href="taptapgodelivery.css">
+</head>
+<body id="top">
+<header class="topbar">
+  <a class="logo-badge" href="taptapgodelivery.html"><img src="taptapgo-assets/bike.png" alt="Delivery bike sprite">TAPTAPGO<span class="tag">PLAY</span></a>
+  <nav class="topnav" aria-label="Primary"><a class="nav-link" href="../index.html">&#8592; PORTFOLIO</a><a class="nav-link" href="#overview">OVERVIEW</a><a class="nav-link" href="#play">PLAY</a><a class="nav-link" href="#how">HOW TO</a><a class="nav-link" href="#levels">LEVELS</a></nav>
+  <span class="save-chip">SAVE: BROWSER - INDEXEDDB</span>
+  <button class="btn small" type="button" data-theme-toggle aria-pressed="false" aria-label="Toggle dark theme">THEME: <span data-theme-label>DARK</span></button>
+</header>
+<div class="checker" aria-hidden="true"></div>
+<main class="wrap">
+  <section class="hero" id="overview">
+    <div class="hero-copy">
+      <span class="kicker">10 LEVELS - WEBGL - TAP-TIMING</span>
+      <div class="award-badge"><span aria-hidden="true">&#127942;</span> PEOPLE'S CHOICE VIDEO GAME AWARD — DAY 3 · LET'S ROLL: GAME CON 2025 · PLV</div>
+      <h1><span class="stroke">TAP.</span><br><span class="slab">TURN.</span><br><span class="amber-slab">DELIVER.</span></h1>
+      <p class="lede">A 2D tap-timing delivery game with 10 levels, built in Unity 6 and published for the browser via WebGL. Tap at arrows to turn, jump the holes, deliver on time.</p>
+      <div class="cta-row"><a class="btn primary" href="#play">&#9654; PLAY NOW</a><button class="btn" type="button" data-open-demo>WATCH DEMO</button></div>
+      <p class="hint">Desktop: click. Mobile: tap. Audio starts on first interaction. By Progcrammers — featured in my portfolio.</p>
+    </div>
+    <div class="bcard amber stage-card">
+      <span class="sticker s1">LEVEL 1-10</span><span class="sticker s2"><img src="taptapgo-assets/arrow-left.png" alt=""> TAP TO TURN</span>
+      <div class="roadbed"><img src="taptapgo-assets/road-h.png" alt="Horizontal road tile"><img src="taptapgo-assets/road-v.png" alt="Vertical road tile"><img src="taptapgo-assets/road-turn.png" alt="Turn road tile"><img src="taptapgo-assets/house.png" alt="Delivery house"></div>
+      <div class="bike-row"><img src="taptapgo-assets/bike.png" alt="Delivery rider motorcycle sprite"><div><strong>RIDER_01 - ON ROUTE</strong><br><span class="mono muted">SPRITE: MOTOR STRAIGHT.PNG</span></div></div>
+      <div class="hud-row"><span class="hud" id="hud-crashes">CRASHES 0</span></div>
+    </div>
+  </section>
+  <aside class="bcard award-strip" aria-label="Award: People's Choice Video Game Award">
+    <img src="taptapgo-assets/peoples-choice-award.png" alt="People's Choice Video Game Award certificate, Let's Roll Game Con 2025 PLV" loading="lazy" decoding="async">
+    <div><span class="tag">AWARD</span>
+      <h2>People's Choice Video Game Award</h2>
+      <p>Day 3 &mdash; Let's Roll: Game Con 2025 &middot; PLV. Voted by players on the show floor.</p>
+    </div>
+  </aside>
+  <div class="ticker" aria-hidden="true"><span>TAP TO TURN <b>-</b> JUMP THE HOLES <b>-</b> DELIVER ON TIME <b>-</b> 10 LEVELS <b>-</b> TAP TO TURN <b>-</b> JUMP THE HOLES <b>-</b> DELIVER ON TIME <b>-</b> 10 LEVELS <b>-</b></span></div>
+
+  <section id="play" style="margin-top:54px" aria-label="Play the game">
+    <h2 class="section-title">PLAY <span class="fill">NOW</span></h2>
+    <p class="lede muted">Runs below in this page. Give it a tap to unlock audio, then ride.</p>
+    <div id="status" class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="status-text">LOADING...</span></div>
+    <section class="cabinet" aria-label="Game cabinet"><div class="cabinet-top"><span class="lvl-chip">LVL 01 / 10</span><span class="mono">TAP-TIMING - 960X600 - WEBGL</span><img src="taptapgo-assets/arrow-straight.png" alt="" style="width:26px;height:26px;image-rendering:pixelated;margin-left:auto"></div><div class="game-shell"><img class="loading-poster" src="taptapgo-assets/home.png" alt="TapTapGo home screen loading artwork"><canvas id="unity-canvas" width="960" height="600" tabindex="-1" aria-label="TapTapGo game canvas"></canvas><span class="corner-sticker">TAP = AUDIO ON</span></div><div class="loadbar" aria-hidden="true"><div id="progress"></div></div></section>
+    <div class="toolbar"><button id="btn-fullscreen" class="btn small">FULLSCREEN <span class="key">F</span></button><button id="btn-audio" class="btn small">UNLOCK AUDIO</button><button id="btn-mute" class="btn small" aria-pressed="false">MUTE: OFF</button><button id="btn-restart" class="btn small" disabled title="Reload the current level inside the running game">RESTART LEVEL</button><button id="btn-retry" class="btn small" hidden title="Shut down and reboot the whole Unity engine">RELOAD GAME</button><span class="hud" id="crash-count">CRASHES: 0</span><span class="hint">HOST: HTTP + FIREBASE. AUDIO UNLOCKS ON FIRST CANVAS TAP.</span></div>
+    <div class="dots" aria-label="Level progress"><span class="now">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+  </section>
+
+  <section id="how"><h2 class="section-title">HOW IT <span class="fill">WORKS</span></h2><p class="lede muted">Three rules. No tutorial walls. Learned in one run, mastered by level 10.</p><div class="grid-3">
+    <article class="bcard rule-card"><div class="art"><img src="taptapgo-assets/arrow-left.png" alt="Turn arrow" loading="lazy" decoding="async"><img src="taptapgo-assets/arrow-green-left.png" alt="Green turn arrow" loading="lazy" decoding="async"><img src="taptapgo-assets/arrow-straight.png" alt="Straight arrow" loading="lazy" decoding="async"></div><h3>1 - Tap to turn</h3><p>Tap or click at arrows and the rider turns. Too early or too late and the run ends.</p><span class="tag">INPUT: TAP / CLICK</span></article>
+    <article class="bcard rule-card"><div class="art"><img src="taptapgo-assets/hole.png" alt="Road hole" loading="lazy" decoding="async"><img src="taptapgo-assets/hole2.png" alt="Second road hole" loading="lazy" decoding="async"></div><h3>2 - Jump the holes</h3><p>Time jumps over manholes and desert gaps. Holes end runs faster than bad turns.</p><span class="tag">INPUT: TAP AT JUMP ZONE</span></article>
+    <article class="bcard rule-card"><div class="art"><img src="taptapgo-assets/warehouse.png" alt="Warehouse" loading="lazy" decoding="async"><img src="taptapgo-assets/house.png" alt="Delivery house" loading="lazy" decoding="async"></div><h3>3 - Deliver on time</h3><p>Finish the route to unlock the next level. Progress saves in the browser.</p><span class="tag">WIN: REACH THE HOUSE</span></article>
+  </div></section>
+  <section id="controls"><h2 class="section-title">CONTROLS <span class="fill">CABINET</span></h2><div class="grid-3">
+    <div class="bcard"><h3 class="mono">TAP ZONE - TRY IT</h3><p class="muted">Press the pad. It flashes amber like the in-game timing window.</p><div class="tap-zone" id="tap-pad" role="button" tabindex="0" aria-label="Practice tap pad">TAP!</div><div class="meter" aria-hidden="true"></div><p class="mono muted">TAP / CLICK - TURN + JUMP</p></div>
+    <div class="bcard"><h3 class="mono">KEYS + TOUCH</h3><p><strong>F</strong> or the fullscreen button - fullscreen.</p><p>Progress saves locally in this browser through Unity PlayerPrefs (IndexedDB). It is not synced to an account.</p><p class="mono muted">AUDIO UNLOCKS ON FIRST CANVAS TAP.</p></div>
+    <div class="bcard ink"><h3 class="mono">HOST NOTES</h3><p>Hosted here on Firebase Hosting over HTTPS.</p><p>Unity 6000.6 WebGL - single-canvas build - 960x600.</p></div>
+  </div></section>
+  <section id="levels"><h2 class="section-title">PICK A <span class="fill">LEVEL</span></h2><p class="lede muted">Clear a level to unlock the next. Progress saves in this browser. Use PLAY above — tiles jump to the live game.</p><div class="levels" id="level-grid">
+    <a class="lvl open" href="#play">01</a>
+    <span class="lvl locked">02 &#128274;</span><span class="lvl locked">03 &#128274;</span><span class="lvl locked">04 &#128274;</span><span class="lvl locked">05 &#128274;</span><span class="lvl locked">06 &#128274;</span><span class="lvl locked">07 &#128274;</span><span class="lvl locked">08 &#128274;</span><span class="lvl locked">09 &#128274;</span><span class="lvl locked">10 &#128274;</span>
+  </div></section>
+  <section class="bcard"><h2 class="mono">HOW TO PLAY - 3 STEPS</h2><div class="mini3"><div><img src="taptapgo-assets/arrow-left.png" alt="Turn arrow" loading="lazy" decoding="async"><p><strong>Tap at arrows</strong> to turn. Right moment or bust.</p></div><div><img src="taptapgo-assets/hole.png" alt="Hole hazard" loading="lazy" decoding="async"><p><strong>Time jumps</strong> over holes and manholes.</p></div><div><img src="taptapgo-assets/house.png" alt="Delivery house" loading="lazy" decoding="async"><p><strong>Finish</strong> to unlock the next level.</p></div></div></section>
+  <section class="bcard ink"><h2 class="mono">BLACK SCREEN? NO AUDIO?</h2><p>No audio: click or tap inside the game canvas once. Browsers block audio until first interaction.</p><p>Progress is saved locally in this browser through Unity PlayerPrefs (IndexedDB). It is not synced to an account.</p></section>
+  <details class="bcard tech"><summary>RESET LOCAL PROGRESS</summary><p>To start over, clear this site's stored data in your browser. Do not clear only the browser cache: Unity WebGL progress is stored with this site's browser data.</p><p><strong>Chrome / Edge:</strong> open the site, select the lock or site-settings icon beside the address bar, open <strong>Site settings</strong>, choose <strong>Clear data</strong>, then reload the game.</p><p class="mono muted">RESET RESULT: LEVEL 1 UNLOCKED - LATER LEVELS LOCKED - LAST LEVEL CLEARED.</p></details>
+  <details class="bcard tech"><summary>ABOUT + TECH (FOR HOSTS)</summary><p>Unity 6000.6.0f1 WebGL build. Scenes: LoadingScreen, HomeScreen, SelectLevel, DemoVideo, Level 1-10, TryAgain, WinInterface.</p><p>Portfolio page: single-file merge of the standalone overview + WebGL cabinet, served from Firebase Hosting over HTTPS.</p><p class="mono muted">BUILD: DISABLED COMPRESSION + DECOMPRESSION FALLBACK - NO CUSTOM CDN HEADERS NEEDED.</p></details>
+</main>
+<div class="hazard" aria-hidden="true"></div><footer class="footer"><a href="../index.html">← BACK TO PORTFOLIO</a><span>10 LEVELS - WEBGL</span><span>CREDITS: PROGCRAMMERS</span><span>UNITY 6000.6.0f1 - <span data-year>2026</span></span></footer>
+<dialog class="brutal" id="demo-dialog" aria-labelledby="demo-title"><div class="dialog-head"><span id="demo-title">DEMO - TAPTAPGO</span><button class="btn small" type="button" data-close-demo style="margin-left:auto">CLOSE</button></div><div class="dialog-body"><video controls preload="metadata" poster="taptapgo-assets/levelbg.jpg"><source src="StreamingAssets/demo-ttd.mp4" type="video/mp4">Demo video unavailable.</video></div></dialog>
+<script src="taptapgodelivery.js"></script>
+<script>
+(function () {
+  var buildUrl = "Build";
+  var loaderUrl = buildUrl + "/webbuild.loader.js";
+  var status = document.getElementById("status");
+  var statusText = document.getElementById("status-text");
+  var progress = document.getElementById("progress");
+  var gameShell = document.querySelector(".game-shell");
+  var btnRestart = document.getElementById("btn-restart");
+  var btnRetry = document.getElementById("btn-retry");
+  var btnFullscreen = document.getElementById("btn-fullscreen");
+  var unityInstance = null;
+  var hudLevel = 0;
+  var sessionCrashes = 0;
+  function readMirror() {
+    try { return JSON.parse(localStorage.getItem("taptapgo:progress")) || {}; }
+    catch (e) { return {}; }
+  }
+  function writeMirror(patch) {
+    try {
+      var m = readMirror();
+      for (var k in patch) m[k] = patch[k];
+      localStorage.setItem("taptapgo:progress", JSON.stringify(m));
+    } catch (e) {}
+  }
+  function paintGrid(unlocked) {
+    var grid = document.getElementById("level-grid");
+    if (!grid) return;
+    var html = "";
+    for (var n = 1; n <= 10; n++) {
+      var label = ("0" + n).slice(-2);
+      if (n <= unlocked) html += '<a class="lvl open" href="#play">' + label + "</a>";
+      else html += '<span class="lvl locked">' + label + " &#128274;</span>";
+    }
+    grid.innerHTML = html;
+  }
+  function paintCrashTotals() {
+    var m = readMirror();
+    var hud = document.getElementById("hud-crashes");
+    if (hud) hud.textContent = "CRASHES " + (m.crashesTotal || 0);
+  }
+  function paintLevel(n) {
+    hudLevel = n;
+    if (n <= 0) return;
+    var chip = document.querySelector(".lvl-chip");
+    if (chip) chip.textContent = "LVL " + ("0" + n).slice(-2) + " / 10";
+    var dots = document.querySelectorAll(".dots span");
+    dots.forEach(function (d, i) {
+      var ln = i + 1;
+      d.classList.toggle("done", ln < n);
+      d.classList.toggle("now", ln === n);
+    });
+    var m = readMirror();
+    var unlocked = Math.max(m.unlockedMax || 1, n);
+    writeMirror({ unlockedMax: unlocked, lastLevel: n });
+    paintGrid(unlocked);
+  }
+  // Initial paint from mirror (first visit renders static Level 1 design).
+  (function init() {
+    var m = readMirror();
+    var unlocked = Math.min(10, Math.max(1, m.unlockedMax || 1));
+    paintCrashTotals();
+    paintGrid(unlocked);
+  })();
+  // Unity (TapTapGoHud.jslib) calls these; defined before the loader runs.
+  window.TapTapGoHud = {
+    onLevel: function (name) {
+      var m = /^Level (\d+)$/.exec(name || "");
+      paintLevel(m ? parseInt(m[1], 10) : 0);
+    },
+    onCrash: function () {
+      sessionCrashes++;
+      var el = document.getElementById("crash-count");
+      if (el) el.textContent = "CRASHES: " + sessionCrashes;
+      var m = readMirror();
+      writeMirror({ crashesTotal: (m.crashesTotal || 0) + 1 });
+      paintCrashTotals();
+    },
+    onWin: function () {
+      var dots = document.querySelectorAll(".dots span");
+      if (hudLevel > 0 && dots[hudLevel - 1]) {
+        dots[hudLevel - 1].classList.add("done");
+        dots[hudLevel - 1].classList.remove("now");
+      }
+    },
+    onMuted: function (muted) {
+      var btn = document.getElementById("btn-mute");
+      if (!btn) return;
+      btn.textContent = muted ? "MUTE: ON" : "MUTE: OFF";
+      btn.setAttribute("aria-pressed", String(!!muted));
+    }
+  };
+  var muteBtn = document.getElementById("btn-mute");
+  if (muteBtn) muteBtn.onclick = function () {
+    if (unityInstance) unityInstance.SendMessage("WebAudioHook", "ToggleMute");
+  };
+  function setStatus(msg, cls) {
+    statusText.textContent = msg;
+    status.classList.remove("ok", "error");
+    if (cls) status.classList.add(cls);
+  }
+  function showRetry() {
+    btnRetry.hidden = false;
+  }
+  function boot() {
+    btnRetry.hidden = true;
+    setStatus("LOADING...");
+    if (location.protocol === "file:") {
+      setStatus("OPEN VIA LOCAL SERVER, NOT FILE:// - UNITY WEBGL WILL NOT LOAD.", "error");
+      return;
+    }
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onerror = function () {
+      setStatus("BUILD NOT FOUND AT " + loaderUrl.toUpperCase() + ".", "error");
+      showRetry();
+    };
+    script.onload = function () {
+      var canvas = document.getElementById("unity-canvas");
+      var config = {
+        dataUrl: buildUrl + "/webbuild.data.unityweb",
+        frameworkUrl: buildUrl + "/webbuild.framework.js.unityweb",
+        codeUrl: buildUrl + "/webbuild.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Progcrammers",
+        productName: "TapTapGoDeliveryRider",
+        productVersion: "1.0"
+      };
+      if (typeof createUnityInstance !== "function") {
+        setStatus("LOADER FOUND BUT CREATEUNITYINSTANCE IS MISSING.", "error");
+        showRetry();
+        return;
+      }
+      createUnityInstance(canvas, config, function (p) {
+        var pct = Math.round(p * 100);
+        progress.style.width = pct + "%";
+        setStatus("LOADING... " + pct + "%");
+      }).then(function (instance) {
+        unityInstance = instance;
+        window.unityInstance = instance;
+        gameShell.classList.add("is-ready");
+        btnRestart.disabled = false;
+        setStatus("READY - CLICK/TAP THE GAME, THEN PLAY.", "ok");
+      }).catch(function (err) {
+        setStatus("FAILED TO START: " + err, "error");
+        showRetry();
+      });
+    };
+    document.body.appendChild(script);
+  }
+  btnRetry.onclick = function () {
+    btnRetry.disabled = true;
+    btnRestart.disabled = true;
+    setStatus("REBOOTING GAME...");
+    function reboot() {
+      unityInstance = null;
+      window.unityInstance = null;
+      gameShell.classList.remove("is-ready");
+      var old = document.querySelector('script[src="' + loaderUrl + '"]');
+      if (old) old.remove();
+      progress.style.width = "0%";
+      btnRetry.disabled = false;
+      boot();
+    }
+    if (unityInstance && typeof unityInstance.Quit === "function") {
+      try {
+        unityInstance.Quit().then(reboot, reboot);
+      } catch (e) { reboot(); }
+    } else {
+      reboot();
+    }
+  };
+  btnFullscreen.onclick = function () {
+    if (unityInstance) { unityInstance.SetFullscreen(1); return; }
+    var el = document.querySelector(".game-shell");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (el.requestFullscreen) el.requestFullscreen();
+  };
+  btnRestart.onclick = function () {
+    if (unityInstance) unityInstance.SendMessage("Player", "RestartLevel");
+  };
+  document.getElementById("btn-audio").onclick = function () {
+    setStatus("AUDIO UNLOCKS ON FIRST CLICK/TAP INSIDE THE GAME CANVAS.");
+    document.getElementById("unity-canvas").focus();
+  };
+  document.addEventListener("keydown", function (event) {
+    if ((event.key === "f" || event.key === "F") && unityInstance) unityInstance.SetFullscreen(1);
+  });
+  boot();
+})();
+</script>
+</body>
+</html>

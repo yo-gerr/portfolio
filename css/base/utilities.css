@@ -24,7 +24,10 @@ section {
 
 section:not(#hero) {
   content-visibility: auto;
-  contain-intrinsic-size: 620px;
+  /* `auto` remembers the last-rendered size, so skipped sections snap back
+     to near-true height on revisit; 620px is only the first-visit estimate
+     (landing settle-correction absorbs the remainder). */
+  contain-intrinsic-size: auto 620px;
 }
 
 /* ─── Bento section headings ─── */

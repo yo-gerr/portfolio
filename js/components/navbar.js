@@ -1,18 +1,15 @@
 import { createElement, scrollToElement } from '../utils/helpers.js';
 
-const SCROLL_CONFIG = {
-  minDelay: 120,
-  maxDelay: 900,
-  delayMultiplier: 0.45,
-  settleInterval: 150,
-  settleExtraOffset: 600,
-  maxSettleTotal: 1200,
-  reducedFallbackDelay: 50,
-  noTargetFallbackDelay: 250
-};
-
 const ACTIVE_LETTER_DELAY = 3000;
 const NBSP = '\u00A0';
+
+// Active-section observer tuning: the top rootMargin tracks the navbar so a
+// section counts as "current" once it clears the bar; the bottom margin
+// restricts the contest to the upper viewport, matching the old
+// largest-visible-area rule without per-frame rect math.
+const OBSERVER_BOTTOM_MARGIN = '-55%';
+const OBSERVER_THRESHOLDS = [0, 0.1, 0.25, 0.5, 0.75, 1];
+const RESIZE_DEBOUNCE_MS = 150;
 
 const navIcons = {
   '#hero': '<svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
@@ -31,6 +28,9 @@ const shortLabels = {
   Work: 'Work'
 };
 
+// Single source of truth for section navigation: add `{ label, href }` here
+// (plus an icon in `navIcons` for the mobile bar) and both menus, smooth
+// scrolling, active tracking, and deep links pick it up with no other changes.
 const navItems = [
   { label: 'Home', href: '#hero' },
   { label: 'About', href: '#about' },
@@ -97,44 +97,33 @@ export function initializeNavigation() {
 }
 
 export function initializeSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (event) => {
-      event.preventDefault();
-      const target = document.querySelector(anchor.getAttribute('href'));
-      if (target) scrollToElement(target);
-    });
+  // Delegated so anchors injected after init scroll too.
+  document.addEventListener('click', (event) => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    const hash = anchor.getAttribute('href');
+    if (!hash || hash.length < 2) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    scrollToElement(target);
   });
 }
 
-export function initializeActiveNavigation() {
-  const sections = document.querySelectorAll('section[id]');
+function getNavbarHeight() {
   const navbar = document.querySelector('.navbar');
+  if (!navbar || getComputedStyle(navbar).display === 'none') return 0;
+  return navbar.offsetHeight || 0;
+}
+
+export function initializeActiveNavigation() {
   const activeLetterTimers = new WeakMap();
 
   function getAllNavLinks() {
     return document.querySelectorAll('.nav-menu a, .bottom-nav-menu a');
   }
 
-  function updateActiveLink() {
-    const navbarHeight = navbar && navbar.offsetHeight && getComputedStyle(navbar).display !== 'none' ? navbar.offsetHeight : 0;
-    const viewportTop = navbarHeight;
-    const viewportBottom = window.innerHeight;
-
-    let activeId = '';
-    let largestVisiblePx = 0;
-
-    sections.forEach((section) => {
-      const rect = section.getBoundingClientRect();
-      const visibleTop = Math.max(rect.top, viewportTop);
-      const visibleBottom = Math.min(rect.bottom, viewportBottom);
-      const visiblePx = Math.max(0, visibleBottom - visibleTop);
-
-      if (visiblePx > largestVisiblePx) {
-        largestVisiblePx = visiblePx;
-        activeId = section.id;
-      }
-    });
-
+  function setActiveLink(activeId) {
     getAllNavLinks().forEach((link) => {
       const href = link.getAttribute('href');
       const isActive = href === `#${activeId}`;
@@ -171,53 +160,98 @@ export function initializeActiveNavigation() {
     });
   }
 
-  let ticking = false;
-  function onScroll() {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        updateActiveLink();
-        ticking = false;
-      });
-      ticking = true;
-    }
+  // Preferred path: one observer, zero scroll-time rect math. Ratios are
+  // tracked across callbacks so the most-visible section wins, preserving
+  // the previous largest-visible-area semantics.
+  function observeWithIntersectionObserver() {
+    const ratios = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        let activeId = '';
+        let best = 0;
+        ratios.forEach((ratio, id) => {
+          if (ratio > best) {
+            best = ratio;
+            activeId = id;
+          }
+        });
+        if (activeId) setActiveLink(activeId);
+      },
+      {
+        rootMargin: `-${getNavbarHeight()}px 0px ${OBSERVER_BOTTOM_MARGIN} 0px`,
+        threshold: OBSERVER_THRESHOLDS
+      }
+    );
+    document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
+    return observer;
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', updateActiveLink);
+  // Fallback path for engines without IntersectionObserver: rAF-throttled
+  // largest-visible-area measurement (the previous behavior, compacted).
+  function observeWithScrollListener() {
+    const sections = document.querySelectorAll('section[id]');
+    let ticking = false;
+    const measure = () => {
+      ticking = false;
+      const viewportTop = getNavbarHeight();
+      const viewportBottom = window.innerHeight;
+      let activeId = '';
+      let largestVisiblePx = 0;
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const visiblePx = Math.max(
+          0,
+          Math.min(rect.bottom, viewportBottom) - Math.max(rect.top, viewportTop)
+        );
+        if (visiblePx > largestVisiblePx) {
+          largestVisiblePx = visiblePx;
+          activeId = section.id;
+        }
+      });
+      if (activeId) setActiveLink(activeId);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(measure);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    measure();
+    return {
+      disconnect() {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', measure);
+      }
+    };
+  }
 
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.addEventListener('click', (event) => {
-    const anchor = event.target.closest('a[href^="#"]');
-    if (!anchor) return;
+  let observer =
+    'IntersectionObserver' in window ? observeWithIntersectionObserver() : observeWithScrollListener();
 
-    if (prefersReduced) {
-      setTimeout(updateActiveLink, SCROLL_CONFIG.reducedFallbackDelay);
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    const target = document.querySelector(href);
-    const navbarHeight = navbar && navbar.offsetHeight && getComputedStyle(navbar).display !== 'none' ? navbar.offsetHeight : 0;
-
-    if (!target) {
-      setTimeout(updateActiveLink, SCROLL_CONFIG.noTargetFallbackDelay);
-      return;
-    }
-
-    const targetRect = target.getBoundingClientRect();
-    const targetY = window.scrollY + targetRect.top - navbarHeight;
-    const distance = Math.abs(targetY - window.scrollY);
-    const delay = Math.max(SCROLL_CONFIG.minDelay, Math.min(SCROLL_CONFIG.maxDelay, Math.round(distance * SCROLL_CONFIG.delayMultiplier)));
-    setTimeout(updateActiveLink, delay);
-
-    let elapsed = 0;
-    const settleTotal = Math.min(SCROLL_CONFIG.maxSettleTotal, delay + SCROLL_CONFIG.settleExtraOffset);
-    const id = setInterval(() => {
-      updateActiveLink();
-      elapsed += SCROLL_CONFIG.settleInterval;
-      if (elapsed >= settleTotal) clearInterval(id);
-    }, SCROLL_CONFIG.settleInterval);
+  // Navbar height changes across breakpoints: rebuild the observer's
+  // rootMargin (debounced) so the active band stays aligned with the bar.
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (observer && typeof observer.disconnect === 'function') observer.disconnect();
+      observer =
+        'IntersectionObserver' in window
+          ? observeWithIntersectionObserver()
+          : observeWithScrollListener();
+    }, RESIZE_DEBOUNCE_MS);
   });
 
-  updateActiveLink();
+  // Back/forward across pushState hashes re-lands without a new entry.
+  window.addEventListener('popstate', () => {
+    const hash = window.location.hash;
+    if (hash.length < 2) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target) scrollToElement(target, { updateHash: false });
+  });
 }

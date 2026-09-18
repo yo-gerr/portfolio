@@ -6,6 +6,7 @@ import { initializeSkillsSection } from './components/skills.js';
 import { initializeContactSection } from './components/contact.js';
 import { initializeProjectsSection } from './components/projects.js';
 import { initializeRevealObserver } from './animations/reveal.js';
+import { scrollToElement } from './utils/helpers.js';
 
 // Initialize theme immediately (before sections load) for light default + toggle
 initializeTheme();
@@ -25,6 +26,13 @@ function initializePortfolio() {
   initializeContactSection();
   initializeProjectsSection();
   initializeRevealObserver();
+
+  // Deep links (e.g. index.html#contact) land after async sections mount.
+  const hash = window.location.hash;
+  if (hash.length > 1) {
+    const target = document.getElementById(hash.slice(1));
+    if (target) scrollToElement(target, { updateHash: false });
+  }
 }
 
 function bootstrapPortfolio() {
