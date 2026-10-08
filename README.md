@@ -9,11 +9,11 @@ Live site: [rogercabaylo.web.app](https://rogercabaylo.web.app)
 - Modular section loading for the navbar, hero, about, skills, projects, contact, and footer sections
 - Hero role rotator, staggered reveal animations, opportunity status, domain badges, and rotating quick facts
 - Hanko seal stamp brand mark (`RC` monogram) in the hero and footer, with tokenized sizing and a stamped hover interaction that respects reduced motion
-- About section with professional experience cards and achievement/certification cards
-- Skills section with six filter categories, six skill cards, a featured Flutter and Firebase specialization, and six Credly badge links
+- About section with professional experience cards and an auto-playing achievements filmstrip for milestones and professional recognition — Civil Service eligibility, Dean's Lister honors, scholarships, awards, and future professional certifications (e.g. CCNA) — shown as lightbox-viewable certificates
+- Skills section with six filter categories, six skill cards, a featured Flutter and Firebase specialization, and an auto-playing strip of upskilling completion certificates — Cisco Networking Academy, TESDA Online Program, and IBM SkillsBuild — presented as platform-tagged tiles that open in the image lightbox
 - Projects section featuring VCRoad, FDC OS deployment, and TapTapGo
 - Project image carousels with autoplay, previous/next controls, dot navigation, hover/focus pause, and reduced-motion support
-- Image lightbox for project and achievement media
+- Image lightbox for project, achievement, and certificate media
 - Contact links for GitHub and LinkedIn, plus a Firestore-backed contact form
 - Private Firestore contact inbox at `admin.html`, protected by Firebase Email/Password Authentication
 - Custom themed `404.html` recovery page with portfolio navigation and theme toggle
@@ -69,7 +69,7 @@ firestore.indexes.json     # Firestore composite index configuration (schema sca
 │   ├── components/         # Navbar, theme, hero, about, skills, projects, contact, admin
 │   ├── animations/         # IntersectionObserver reveal behavior
 │   └── utils/               # Shared helper functions
-└── assets/                 # Images, badges, and project media
+└── assets/                 # Images, certificates, and project media
 ```
 
 ### Runtime flow

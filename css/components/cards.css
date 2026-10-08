@@ -69,7 +69,6 @@
 .compartment--tofu {
   background: var(--color-pop-yellow);
   color: #111111;
-  --color-badge-accent: #111111;
   --color-text: #111111;
   --color-text-light: #2B2B2B;
   --color-text-faint: #4A4A00;

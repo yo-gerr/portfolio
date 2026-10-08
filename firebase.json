@@ -2,13 +2,31 @@
   "firestore": {
     "rules": "firestore.rules"
   },
-  "hosting": {
-    "target": "rogercabaylo",
-    "public": ".",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ]
-  }
+  "hosting": [
+    {
+      "target": "rogercabaylo",
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ]
+    },
+    {
+      "target": "holding",
+      "public": "hosting-holding",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "**",
+          "destination": "https://rogercabaylo.web.app",
+          "type": 302
+        }
+      ]
+    }
+  ]
 }

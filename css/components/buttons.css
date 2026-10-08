@@ -10,27 +10,48 @@
   font-size: 0.9375rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 4px 4px 0 #111111;
-  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background 0.15s ease, color 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.hero-button:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #111111;
+/* Sliding wipe overlay: label comes from data-hover-label so each CTA
+   keeps its own playful hover text; missing attr degrades to color wipe. */
+.hero-button::before {
+  content: attr(data-hover-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(101%);
+  transition: transform 0.25s ease;
 }
 
+.hero-button:hover::before,
+.hero-button:focus-visible::before {
+  transform: translateY(0);
+}
+
+/* Fixed dark ring: the tile behind these buttons is always yellow, so a
+   theme-independent outline stays visible against either fill. */
+.hero-button:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}
+
+/* Neo-pop fills keyed to the always-yellow parent tile: blue primary for
+   hierarchy, white secondary, mint wipe. Identical in both themes —
+   no dark overrides needed. */
 .hero-button--primary {
-  background: #111111;
-  color: #FFE600;
+  background: var(--color-pop-blue);
+  color: #FFFFFF;
   border-color: #111111;
-  box-shadow: 4px 4px 0 #FFFFFF;
 }
 
-.hero-button--primary:hover {
-  background: #FFE600;
+.hero-button--primary::before {
+  background: #FFFFFF;
   color: #111111;
-  border-color: #111111;
-  box-shadow: 6px 6px 0 #FFFFFF;
 }
 
 .hero-button--secondary {
@@ -39,62 +60,13 @@
   border-color: #111111;
 }
 
-.hero-button--secondary:hover {
-  background: #111111;
-  color: #FFFFFF;
-  border-color: #111111;
-}
-
-/* Theme switch — like “Open for opportunities” badge, fill + shadow invert on toggle (no animation, instant on data-theme change) */
-[data-theme='dark'] .hero-button--primary {
-  background: #FFE600;
+.hero-button--secondary::before {
+  background: var(--color-pop-mint);
   color: #111111;
-  border-color: #111111;
-  box-shadow: 4px 4px 0 #111111;
 }
 
-[data-theme='dark'] .hero-button--primary:hover {
-  background: #111111;
-  color: #FFE600;
-  border-color: #111111;
-  box-shadow: 6px 6px 0 #111111;
-}
-
-[data-theme='dark'] .hero-button--secondary {
-  background: #111111;
-  color: #FFFFFF;
-  border-color: #F2EFEA;
-  box-shadow: 4px 4px 0 #111111;
-}
-
-[data-theme='dark'] .hero-button--secondary:hover {
-  background: #FFFFFF;
-  color: #111111;
-  border-color: #F2EFEA;
-  box-shadow: 6px 6px 0 #111111;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .hero-button--primary {
-    background: #FFE600;
-    color: #111111;
-    border-color: #111111;
-    box-shadow: 4px 4px 0 #111111;
-  }
-  :root:not([data-theme]) .hero-button--primary:hover {
-    background: #111111;
-    color: #FFE600;
-    box-shadow: 6px 6px 0 #111111;
-  }
-  :root:not([data-theme]) .hero-button--secondary {
-    background: #111111;
-    color: #FFFFFF;
-    border-color: #F2EFEA;
-    box-shadow: 4px 4px 0 #111111;
-  }
-  :root:not([data-theme]) .hero-button--secondary:hover {
-    background: #FFFFFF;
-    color: #111111;
-    box-shadow: 6px 6px 0 #111111;
+@media (prefers-reduced-motion: reduce) {
+  .hero-button::before {
+    transition: none;
   }
 }

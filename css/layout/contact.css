@@ -3,15 +3,6 @@
   overflow: hidden;
 }
 
-.contact > .contact-bg-pattern {
-  position: absolute;
-  inset: 0;
-  background-image: var(--pattern-weave);
-  background-size: 24px 24px;
-  opacity: 0.04;
-  pointer-events: none;
-}
-
 .contact > .container {
   position: relative;
   z-index: 1;

@@ -65,11 +65,10 @@
   --toggle-hover-fg: var(--color-surface);
   --toggle-hover-shadow: var(--color-ink);
 
-  /* ─── Patterned backgrounds (warm brutal — more noticeable) ─── */
-  --pattern-weave:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23C9B99A' stroke-opacity='0.18' stroke-width='1.6'/%3E%3C/svg%3E");
-  --pattern-dots:
-    radial-gradient(circle at 2px 2px, #111111 1.4px, transparent 0);
+  /* ─── Patterned backgrounds (blueprint grid + dots) ─── */
+  --pattern-grid:
+    linear-gradient(0deg, transparent 24%, rgba(17, 17, 17, 0.07) 25%, rgba(17, 17, 17, 0.07) 26%, transparent 27%, transparent 74%, rgba(17, 17, 17, 0.07) 75%, rgba(17, 17, 17, 0.07) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(17, 17, 17, 0.07) 25%, rgba(17, 17, 17, 0.07) 26%, transparent 27%, transparent 74%, rgba(17, 17, 17, 0.07) 75%, rgba(17, 17, 17, 0.07) 76%, transparent 77%, transparent);
 
   --panel-accent: var(--color-pop-pink);
   --panel-accent-size: 120px;
@@ -112,10 +111,9 @@
   --toggle-hover-bg: #F2EFEA;
   --toggle-hover-fg: #111111;
   --toggle-hover-shadow: #111111;
-  --pattern-weave:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23FFE600' stroke-opacity='0.14' stroke-width='1.6'/%3E%3C/svg%3E");
-  --pattern-dots:
-    radial-gradient(circle at 2px 2px, #F2EFEA 1.4px, transparent 0);
+  --pattern-grid:
+    linear-gradient(0deg, transparent 24%, rgba(242, 239, 234, 0.12) 25%, rgba(242, 239, 234, 0.12) 26%, transparent 27%, transparent 74%, rgba(242, 239, 234, 0.12) 75%, rgba(242, 239, 234, 0.12) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(242, 239, 234, 0.12) 25%, rgba(242, 239, 234, 0.12) 26%, transparent 27%, transparent 74%, rgba(242, 239, 234, 0.12) 75%, rgba(242, 239, 234, 0.12) 76%, transparent 77%, transparent);
 
   --panel-accent: var(--color-pop-pink);
   --panel-accent-size: 120px;
@@ -150,10 +148,9 @@
     --toggle-hover-bg: #F2EFEA;
     --toggle-hover-fg: #111111;
     --toggle-hover-shadow: #111111;
-    --pattern-weave:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0M0 0L24 24' stroke='%23FFE600' stroke-opacity='0.14' stroke-width='1.6'/%3E%3C/svg%3E");
-    --pattern-dots:
-      radial-gradient(circle at 2px 2px, #F2EFEA 1.4px, transparent 0);
+    --pattern-grid:
+      linear-gradient(0deg, transparent 24%, rgba(242, 239, 234, 0.12) 25%, rgba(242, 239, 234, 0.12) 26%, transparent 27%, transparent 74%, rgba(242, 239, 234, 0.12) 75%, rgba(242, 239, 234, 0.12) 76%, transparent 77%, transparent),
+      linear-gradient(90deg, transparent 24%, rgba(242, 239, 234, 0.12) 25%, rgba(242, 239, 234, 0.12) 26%, transparent 27%, transparent 74%, rgba(242, 239, 234, 0.12) 75%, rgba(242, 239, 234, 0.12) 76%, transparent 77%, transparent);
 
     --panel-accent: var(--color-pop-pink);
     --panel-accent-size: 120px;

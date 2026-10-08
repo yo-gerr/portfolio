@@ -97,10 +97,38 @@ section:not(#hero) {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-accent-ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--accent::before {
+  content: attr(data-hover-label);
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111111;
+  color: var(--color-accent);
+  transform: translateY(101%);
+  transition: transform 0.25s ease;
+}
+
+.btn--accent:hover::before,
+.btn--accent:focus-visible::before {
+  transform: translateY(0);
 }
 
 .btn--accent:hover {
-  color: var(--color-accent-ink);
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--accent::before {
+    transition: none;
+  }
 }
 
 .btn--ghost {

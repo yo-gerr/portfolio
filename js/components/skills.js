@@ -1,3 +1,5 @@
+import { initAutoplayStrip } from '../utils/autoplay.js';
+
 export function initializeSkillsSection() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const filters = document.querySelectorAll('.sc-filter');
@@ -61,24 +63,24 @@ export function initializeSkillsSection() {
     });
   });
 
-  /* ─── Badge Cards Entrance ─── */
+  /* ─── Certificate Cards Entrance ─── */
 
-  const badgeCards = document.querySelectorAll('.badge-card');
+  const certCards = document.querySelectorAll('.cert-card');
   const sectionEl = document.getElementById('skills');
 
-  function revealBadges() {
-    badgeCards.forEach((card, i) => {
+  function revealCerts() {
+    certCards.forEach((card, i) => {
       setTimeout(() => card.classList.add('is-visible'), i * 80);
     });
   }
 
   if (prefersReduced) {
-    badgeCards.forEach((card) => card.classList.add('is-visible'));
-  } else if (badgeCards.length) {
+    certCards.forEach((card) => card.classList.add('is-visible'));
+  } else if (certCards.length) {
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          revealBadges();
+          revealCerts();
           sectionObserver.unobserve(entry.target);
         }
       });
@@ -86,6 +88,11 @@ export function initializeSkillsSection() {
 
     sectionObserver.observe(sectionEl);
   }
+
+  initAutoplayStrip({
+    strip: document.querySelector('.sc-certs'),
+    cardSelector: '.cert-card',
+  });
 
   /* ─── Skill Cards Entrance ─── */
 

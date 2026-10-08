@@ -107,9 +107,12 @@ export function initializeProjectsSection() {
     img.addEventListener('click', () => open(img.src, img.alt));
   });
 
-  document.querySelectorAll('.achievement-card:not(.achievement-card--stat)').forEach((card) => {
+  document.querySelectorAll('.achievement-card, .cert-card').forEach((card) => {
     card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', 'Open achievement image');
+    card.setAttribute(
+      'aria-label',
+      card.classList.contains('cert-card') ? 'Open certificate image' : 'Open achievement image'
+    );
     card.tabIndex = 0;
     card.addEventListener('click', (event) => {
       if (event.target.closest('[data-lightbox]')) return;

@@ -9,16 +9,6 @@
   z-index: 1;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--pattern-dots);
-  background-size: 26px 26px;
-  opacity: 0.45;
-  pointer-events: none;
-}
-
 /* ─── Compartment grid ─── */
 
 .hero-bento {
@@ -234,7 +224,7 @@
   border-radius: calc(var(--radius-lg) - 8px);
   overflow: hidden;
   background-color: var(--color-surface-tofu);
-  background-image: var(--pattern-weave);
+  background-image: var(--pattern-grid);
   display: flex;
   align-items: center;
   justify-content: center;

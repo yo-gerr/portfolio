@@ -18,8 +18,8 @@ body {
   line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
-  background-image: var(--pattern-weave);
-  background-size: 24px 24px;
+  background-image: var(--pattern-grid);
+  background-size: 55px 55px;
   transition: background-color var(--transition-speed) var(--transition-ease), color var(--transition-speed) var(--transition-ease);
   padding-top: var(--navbar-height);
 }

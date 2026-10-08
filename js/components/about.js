@@ -1,4 +1,15 @@
+import { initAutoplayStrip } from '../utils/autoplay.js';
+
+function initFilmstrip() {
+  initAutoplayStrip({
+    strip: document.querySelector('[data-filmstrip]'),
+    cardSelector: '.achievement-card',
+  });
+}
+
 export function initializeAboutAnimations() {
+  initFilmstrip();
+
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cards = document.querySelectorAll('.about-exp[data-reveal]');
 

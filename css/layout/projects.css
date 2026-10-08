@@ -410,18 +410,33 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background 0.15s ease, color 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .project-card-btn svg {
   flex-shrink: 0;
 }
 
-.project-card-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 #111111;
+/* Sliding wipe overlay (label from data-hover-label); the wipe replaces
+   the old lift + fill-swap hover as the single feedback signal. */
+.project-card-btn::before {
+  content: attr(data-hover-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #111111;
   color: #FFFFFF;
+  transform: translateY(101%);
+  transition: transform 0.25s ease;
+}
+
+.project-card-btn:hover::before,
+.project-card-btn:focus-visible::before {
+  transform: translateY(0);
 }
 
 .project-card-btn:focus-visible {
@@ -434,7 +449,7 @@
   color: #111111;
 }
 
-.project-card-btn--primary:hover {
+.project-card-btn--primary::before {
   background: #111111;
   color: var(--color-pop-yellow);
 }
@@ -579,6 +594,7 @@
   .project-card,
   .project-card-media img,
   .project-card-btn,
+  .project-card-btn::before,
   [data-lightbox],
   .project-lightbox,
   .project-lightbox-img,
