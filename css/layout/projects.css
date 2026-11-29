@@ -36,7 +36,7 @@
 
 .project-card--vcroad {
   grid-column: span 7;
-  grid-row: span 2;
+  grid-row: span 1;
 }
 
 .project-card--vcroad.compartment {
@@ -52,7 +52,7 @@
 
 .project-card--fdc {
   grid-column: span 5;
-  grid-row: span 2;
+  grid-row: span 1;
 }
 
 .project-card--fdc.compartment {
@@ -105,6 +105,11 @@
   min-height: 0;
   overflow: hidden;
   background: var(--color-surface);
+}
+
+.project-card--vcroad .project-card-media,
+.project-card--fdc .project-card-media {
+  flex: 0 0 540px;
 }
 
 .project-card-media > img {
