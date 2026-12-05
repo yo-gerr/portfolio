@@ -20,6 +20,10 @@
   --color-error: #C6003C;
   --color-success: #007A55;
 
+  /* Text selection — independent of panel-level text overrides */
+  --selection-bg: #111111;
+  --selection-fg: #FFFBF0;
+
   /* Pop flat palette */
   --color-pop-yellow: #FFE600;
   --color-pop-pink: #E0284A;
@@ -95,6 +99,11 @@
   --color-accent-ink: #111111;
   --color-error: #FF3B5C;
   --color-success: #2EE6A6;
+
+  /* Text selection — independent of panel-level text overrides */
+  --selection-bg: #FFE600;
+  --selection-fg: #111111;
+
   --color-pop-yellow: #FFE600;
   --color-pop-pink: #E0284A;
   --color-pop-blue: #3B4FD8;
@@ -141,6 +150,11 @@
     --color-accent-ink: #111111;
     --color-error: #FF3B5C;
     --color-success: #2EE6A6;
+
+    /* Text selection — independent of panel-level text overrides */
+    --selection-bg: #FFE600;
+    --selection-fg: #111111;
+
     --shadow-card: 6px 6px 0 var(--color-ink);
     --shadow-lift: 8px 8px 0 var(--color-ink);
     --toggle-bg: var(--color-surface);

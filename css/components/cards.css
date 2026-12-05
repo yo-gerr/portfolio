@@ -46,6 +46,8 @@
   --color-text: #111111;
   --color-text-light: #1A1A1A;
   --color-text-faint: #333333;
+  --selection-bg: #111111;
+  --selection-fg: #FFFBF0;
 }
 
 .compartment--sky {
@@ -72,6 +74,8 @@
   --color-text: #111111;
   --color-text-light: #2B2B2B;
   --color-text-faint: #4A4A00;
+  --selection-bg: #111111;
+  --selection-fg: #FFFBF0;
   --color-border: #111111;
 }
 

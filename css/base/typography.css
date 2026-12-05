@@ -26,6 +26,6 @@ strong {
 }
 
 ::selection {
-  background: var(--color-accent-soft);
-  color: var(--color-text);
+  background: var(--selection-bg, #111111);
+  color: var(--selection-fg, #FFFBF0);
 }
